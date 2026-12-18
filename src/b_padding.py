@@ -28,7 +28,7 @@ sys.argv = [sys.argv[0], str(FOLD)]
 import b_detect as bd  # noqa: E402
 
 W = Path(__file__).resolve().parents[1]
-FP, R = W / 'data' / 'b_flows_pad', W / 'results'
+FP, R = bd.FL, bd.R   # grid v2: padded attacks in the same captures (review r3, M4c)
 WORLDS = {'orig': ('beacon', 'brute', 'scan'), 'rand': ('beacon_rand', 'brute_rand', 'scan'),
           'mimic': ('beacon_mimic', 'brute_rand', 'scan')}
 BEH = {'beacon': 'beacon', 'brute': 'brute', 'scan': 'scan', 'beacon_rand': 'beacon', 'brute_rand': 'brute',
@@ -66,14 +66,14 @@ def evaluate(train_w, test_w, cols):
         tr_g, te_g = train_w[train_w.group == grp], test_w[test_w.group == grp]
         tr = tr_g[tr_g.baseline & tr_g.rep.isin(bd.TRAIN)]
         base_cal = tr_g[tr_g.baseline & tr_g.rep.isin(bd.CAL) & (tr_g.y == 0)]
-        for mn, mk in bd.models().items():
-            clf = mk().fit(tr[cols].fillna(0).values, tr.y.values)
-            s_cal = clf.predict_proba(base_cal[cols].fillna(0).values)[:, 1]
+        for mn in bd.models():
+            clf, _ = bd.fit(mn, tr[cols].fillna(0).values, tr.y.values)
+            s_cal = bd.score(mn, clf, base_cal[cols].fillna(0).values)
             b1 = bd.thr_at(s_cal, 0.01)
             te = te_g[te_g.rep.isin(bd.TEST)]
-            s = clf.predict_proba(te[cols].fillna(0).values)[:, 1]
+            s = bd.score(mn, clf, te[cols].fillna(0).values)
             own_cal = te_g[te_g.rep.isin(bd.CAL) & (te_g.y == 0)]
-            s_own = clf.predict_proba(own_cal[cols].fillna(0).values)[:, 1] if len(own_cal) else None
+            s_own = bd.score(mn, clf, own_cal[cols].fillna(0).values) if len(own_cal) else None
             te = te.assign(score=s)
             for cell, g in te.groupby('cell'):
                 y, sc = g.y.values, g.score.values
@@ -93,7 +93,7 @@ def evaluate(train_w, test_w, cols):
 
 def main():
     global FEATS
-    df, _ = bd.load()
+    df, _, _ = bd.load()
     fs = bd.feature_sets(df)
     FEATS = sorted(set(fs['nfs']) | set(fs['post']))
     pad = load_pad(set(FEATS))

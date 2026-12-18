@@ -1,8 +1,8 @@
 #!/bin/bash
 # Paper B external check: handshake sizes against public servers, classical vs hybrid group list
 # (OpenSSL 4.0.3 s_client, TLS 1.3, one HEAD request per connection, 3 repetitions).
-B=${LAB:-/opt/p1920b}; export LD_LIBRARY_PATH=$B/ossl4/lib; O=$B/ossl4/bin/openssl
-OUT=$B/realworld; mkdir -p $OUT; cd $OUT; : > results.tsv
+B=/opt/p1920b; export LD_LIBRARY_PATH=$B/ossl4/lib; O=$B/ossl4/bin/openssl
+OUT=/opt/p1920b/realworld; mkdir -p $OUT; cd $OUT; : > results.tsv
 IF=$(ip route show default | awk '{print $5; exit}')
 for site in www.cloudflare.com www.google.com www.facebook.com github.com www.wikipedia.org www.amazon.com www.microsoft.com www.apple.com; do
   for kx in classical hybrid; do for r in 1 2 3; do

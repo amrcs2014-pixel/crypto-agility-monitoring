@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build the TLS stacks for Paper B under /opt/p1920b (no spaces in paths).
 set -e
-B=${LAB:-/opt/p1920b}; mkdir -p $B/src; cd $B/src
+B=/opt/p1920b; mkdir -p $B/src; cd $B/src
 log(){ echo "[$(date +%T)] $*"; }
 if [ ! -x $B/go/bin/go ]; then
   log "go"; curl -sL https://go.dev/dl/go1.27.1.linux-amd64.tar.gz -o go.tgz; tar -C $B -xzf go.tgz; fi

@@ -7,6 +7,10 @@
      first 6 payload-bearing packets x 100 bytes for the byte-level model.
 Labels: a flow belongs to the run whose client IP matches and whose time window contains the flow start.
 Output: OUT/<cell>.csv.gz (one row per flow) and OUT/<cell>_bytes.npy (flows x 6 x 100, uint8).
+Review r3 additions: OUT/<cell>_seq.npy (flows x 32 x 2, float32: signed IP length (+ client to server) and gap to
+the previous packet in ms, first 32 packets; M2d); fin_coalesced (TCP: the segment carrying the client Finished also
+carries application data; M3a); QUIC timing of the first short-header packet per direction and the number of 0-RTT
+packets (M3c, M3a); ch_psk (the ClientHello offers a pre-shared key, i.e. resumption; M4d).
 """
 import gzip, hashlib, json, os, socket, struct, sys
 import numpy as np
@@ -14,11 +18,12 @@ import pandas as pd
 import dpkt
 from nfstream import NFStreamer
 
-CAP = os.environ.get('CAP', os.environ.get('LAB', '/opt/p1920b') + '/caps')
-OUT = os.environ.get('OUT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'b_flows'))
+CAP = os.environ.get('CAP', os.environ.get('LAB', '/opt/p1920b') + '/caps_v2')
+OUT = os.environ.get('OUT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'b_flows_v2'))
 SRV = '10.0.0.1'
 GREASE = {0x0a0a + 0x1010 * i for i in range(16)}
 NB, NBYTES = 6, 100
+NSEQ = 32
 
 
 def stats(pk, prefix):
@@ -82,7 +87,7 @@ def parse_ch(buf):
         return dict(ja3=hashlib.md5(ja3s.encode()).hexdigest(), ch_len=4 + n, n_ext=len(exts),
                     groups=f(groups), ks_groups=f(ks_groups), ks_bytes=ks_bytes, sni_inner_or_outer=sni,
                     ech_ext=ech, ech_ext_len=ext_bytes.get(0xfe0d, 0), hybrid_offered=int(0x11ec in groups),
-                    hybrid_share=int(0x11ec in ks_groups))
+                    hybrid_share=int(0x11ec in ks_groups), ch_psk=int(41 in exts))
     except Exception:
         return None
 
@@ -105,7 +110,7 @@ def flows_dpkt(pcap):
                     key, d = (dst, l4.dport, proto), -1
                 else:
                     continue
-                f = F.setdefault(key, dict(pk=[], c2s=b'', hs_end=None, nbytes=[], flags=0))
+                f = F.setdefault(key, dict(pk=[], c2s=b'', hs_end=None, nbytes=[], flags=0, fin_coal=0, n0rtt=0))
                 pay = bytes(l4.data)
                 # 4th field: QUIC long-header packet (Initial/Handshake phase); always 0 for TCP
                 f['pk'].append((ts, d, ip.len, int(proto == 17 and bool(pay) and bool(pay[0] & 0x80))))
@@ -120,8 +125,11 @@ def flows_dpkt(pcap):
                     if f['hs_end'] is None and len(f['c2s']) > len(pay):
                         if _has_appdata_record(f['c2s']):
                             f['hs_end'] = ts
+                            f['fin_coal'] = int(_n_records(pay, 23) >= 2)  # Finished + request in one segment
                 if proto == 17 and pay and f['hs_end'] is None and not (pay[0] & 0x80):
                     f['hs_end'] = ts  # first QUIC short-header (1-RTT) packet
+                if proto == 17 and pay and (pay[0] & 0x80) and (pay[0] & 0x30) >> 4 == 1:
+                    f['n0rtt'] += 1   # QUIC v1 long header type 1 = 0-RTT
             except Exception:
                 continue
     return F
@@ -135,6 +143,17 @@ def _has_appdata_record(c2s):
             return True
         i += 5 + l
     return False
+
+
+def _n_records(pay, rtype):
+    """number of complete or partial TLS records of type rtype in a segment that starts at a record boundary"""
+    i, n = 0, 0
+    while i + 5 <= len(pay):
+        if pay[i] not in (20, 21, 22, 23) or pay[i + 1] != 3:
+            break
+        n += pay[i] == rtype
+        i += 5 + struct.unpack('!H', pay[i + 3:i + 5])[0]
+    return n
 
 
 def first_ch(c2s):
@@ -151,9 +170,11 @@ def first_ch(c2s):
 
 
 def label(df, runs):
-    lab = []
+    lab, by = [], {}
+    for x in runs:
+        by.setdefault(x['client'], []).append(x)
     for ip, t in zip(df.client_ip, df.t0):
-        r = next((x for x in runs if x['client'] == ip and x['t_start'] - 0.5 <= t <= x['t_end'] + 0.5), None)
+        r = next((x for x in by.get(ip, []) if x['t_start'] - 0.5 <= t <= x['t_end'] + 0.5), None)
         lab.append((r['profile'], r['rep'], r['malicious']) if r else ('unknown', -1, False))
     df['profile'] = [l[0] for l in lab]; df['rep'] = [l[1] for l in lab]; df['malicious'] = [l[2] for l in lab]
     return df
@@ -167,7 +188,7 @@ def extract(cell):
                     idle_timeout=30, active_timeout=600).to_pandas()
     nf = nf[(nf.dst_ip == SRV) & nf.src_ip.str.startswith('10.0.0.')].copy()
     F = flows_dpkt(pcap)
-    rows, mats = [], []
+    rows, mats, seqs = [], [], []
     for _, r in nf.iterrows():
         key = (r.src_ip, int(r.src_port), int(r.protocol))
         f = F.get(key)
@@ -180,8 +201,19 @@ def extract(cell):
             row[f'splt_{k}'] = (ps if dr == 0 else -ps) if dr != -1 else 0
             row[f'splt_iat_{k}'] = siat[k] if k < len(siat) and siat[k] >= 0 else 0
         m = np.zeros((NB, NBYTES), np.uint8)
+        q = np.zeros((NSEQ, 2), np.float32)
         if f:
             pk = f['pk']
+            for k, p in enumerate(pk[:NSEQ]):
+                q[k, 0] = p[1] * p[2]
+                q[k, 1] = (p[0] - pk[k - 1][0]) * 1000 if k else 0.0
+            row['fin_coalesced'] = f['fin_coal']; row['n_0rtt'] = f['n0rtt']
+            if key[2] == 17:
+                t0p = pk[0][0]
+                ss = [p[0] for p in pk if p[1] < 0 and not p[3]]; cs = [p[0] for p in pk if p[1] > 0 and not p[3]]
+                row['q_t_srv_short'] = (ss[0] - t0p) if ss else -1
+                row['q_t_cli_short'] = (cs[0] - t0p) if cs else -1
+                row['q_post_dur_cli'] = (pk[-1][0] - cs[0]) if cs else 0
             row.update(stats(pk, 'full_'))
             he = f['hs_end']
             if key[2] == 17:  # QUIC: handshake packets are the long-header ones, wherever they fall in time
@@ -191,6 +223,14 @@ def extract(cell):
                 post = [p for p in pk if he is not None and p[0] > he]
                 hs = [p for p in pk if he is None or p[0] <= he]
             row.update(stats(post, 'post_'))
+            # review r3 (M3c): post-handshake span anchored at the client's first 1-RTT packet, so that server 0.5-RTT
+            # packets sent before the client finishes (possible only below the anti-amplification limit) do not count
+            if key[2] == 17:
+                cs0 = next((p[0] for p in pk if p[1] > 0 and not p[3]), None)
+                postc = [p for p in pk if cs0 is not None and not p[3] and p[0] >= cs0]
+            else:
+                postc = post
+            row.update(stats(postc, 'postc_'))
             row['hs_pkts'] = len(hs); row['hs_bytes'] = sum(p[2] for p in hs)
             row['hs_c2s_bytes'] = sum(p[2] for p in hs if p[1] > 0); row['hs_s2c_bytes'] = sum(p[2] for p in hs if p[1] < 0)
             row['hs_dur'] = (hs[-1][0] - hs[0][0]) if hs else 0
@@ -201,14 +241,16 @@ def extract(cell):
             for k, (dr, b) in enumerate(f['nbytes']):
                 m[k, :len(b)] = np.frombuffer(b, np.uint8)
         row['client_ip'] = r.src_ip; row['t0'] = r.bidirectional_first_seen_ms / 1000
-        rows.append(row); mats.append(m)
+        rows.append(row); mats.append(m); seqs.append(q)
     df = label(pd.DataFrame(rows), meta['runs'])
     for k in ('stack', 'transport', 'kx', 'cert', 'ech'):
         df[k] = meta[k]
+    df['cond'] = meta.get('cond', 'std')
     df['cell'] = cell
     os.makedirs(OUT, exist_ok=True)
     df.to_csv(os.path.join(OUT, f'{cell}.csv.gz'), index=False, compression='gzip')
     np.save(os.path.join(OUT, f'{cell}_bytes.npy'), np.stack(mats) if mats else np.zeros((0, NB, NBYTES), np.uint8))
+    np.save(os.path.join(OUT, f'{cell}_seq.npy'), np.stack(seqs) if seqs else np.zeros((0, NSEQ, 2), np.float32))
     print(cell, len(df), 'flows;', df.profile.value_counts().to_dict(), flush=True)
 
 

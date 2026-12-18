@@ -1,12 +1,12 @@
 """Parse the public-server captures (b_realworld.sh): ClientHello size, key-share bytes and handshake
 bytes per direction, using the same functions as the lab extractor."""
-import csv, os, sys
+import csv, sys
 import pandas as pd
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # b_extract.py
+sys.path.insert(0, '/opt/p1920b')
 import b_extract as bx
 
 rows = []
-for site, kx, rep, grp, sig, pcap in csv.reader(open(os.environ.get('LAB', '/opt/p1920b') + '/realworld/results.tsv'), delimiter='\t'):
+for site, kx, rep, grp, sig, pcap in csv.reader(open('/opt/p1920b/realworld/results.tsv'), delimiter='\t'):
     import dpkt, socket
     srv = None
     with open(pcap, 'rb') as fh:

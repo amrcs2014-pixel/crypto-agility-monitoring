@@ -1,6 +1,6 @@
 """Paper B Figure 1 (four-stage layout supplied by the authors, redrawn as a vector figure with corrected details).
 Drawn at 12 x 6.75 in so that, printed at full text width (about 17.4 cm), the smallest lettering is about 7 pt.
-Writes paperB/b_fig_method.pdf (vector, used in the manuscript) and paperB/b_fig_method.png (300 dpi)."""
+Writes outputs/b_fig_method.pdf (vector, used in the manuscript) and outputs/b_fig_method.png (300 dpi)."""
 import re
 from pathlib import Path
 import matplotlib
@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle, Polygon, Circle
 
 W = Path(__file__).resolve().parents[1]
-P = W / 'outputs'  # generated figures
+P = W / 'outputs'
 plt.rcParams.update({'font.family': 'DejaVu Sans'})
 INK = '#1a1a1a'
 ST = {1: ('#e8f0fa', '#bcd2ec', '#3d6aa3'), 2: ('#eaf5e6', '#c5e3bb', '#4a8a3c'),
@@ -71,11 +71,11 @@ def draw(out=P):
     ax.add_patch(Polygon([(sx - 3.6, sw[1] + 2.6), (sx - 1.4, sw[1] + 2.6), (sx - 2.5, sw[1] + 0.6)], closed=True,
                          fc='#c8102e', ec='none', zorder=6))
     ax.text(sx - 4.2, sw[1] + 1.8, 'capture', ha='right', va='center', fontsize=FB, color='#c8102e')
-    ax.text(18, 60.0, '8 clients (Mininet)', ha='center', va='top', fontsize=FH, weight='bold', color=INK)
-    ax.text(18, 57.2, 'Go 1.27, OpenSSL 4.0.3\n50 Mbit/s, 20 ms one-way\n9 profiles (3 malicious)',
+    ax.text(18, 60.0, '16 clients (Mininet)', ha='center', va='top', fontsize=FH, weight='bold', color=INK)
+    ax.text(18, 57.2, 'Go 1.27, OpenSSL 4.0.3\n50 Mbit/s, 20 ms one-way\n15 profiles (9 in main mix)',
             ha='center', va='top', fontsize=FB, color=INK, linespacing=1.25)
     ax.text(57, 60.0, 'Server (Go, quic-go)', ha='center', va='top', fontsize=FH, weight='bold', color=INK)
-    ax.text(57, 57.2, '1 Gbit/s link; TCP and QUIC\nECH key always loaded\nECDSA or ML-DSA-65 leaf',
+    ax.text(57, 57.2, '1 Gbit/s link; TCP and QUIC\nECH key; per-handshake log\nECDSA or ML-DSA-65 leaf',
             ha='center', va='top', fontsize=FB, color=INK, linespacing=1.25)
 
     # ------------------------------------------------------------------ Stage 2
@@ -96,7 +96,7 @@ def draw(out=P):
     ax.text(101, 76.4, 'KX: classical | hybrid X25519MLKEM768\n× CERT: ECDSA | ML-DSA-65\n× ECH: off | on\n'
             '× Go/TCP, OpenSSL/TCP, Go/QUIC', ha='left', va='top', fontsize=FB, color=INK, linespacing=1.25)
     feats = [(84, 55.4, 'NFStream: 77 features'), (120, 55.4, 'ClientHello, JA3 / JA4'),
-             (84, 48.6, 'Whole-flow vs post-\nhandshake stats (R1)'), (120, 48.6, 'First 6 × 100\npayload bytes')]
+             (84, 48.6, 'Whole-flow vs post-\nhandshake stats (R1)'), (120, 48.6, 'Payload bytes; first 32\npacket sizes and gaps')]
     ax.text(120, 63.6, 'Per-flow features', ha='center', va='center', fontsize=FH, weight='bold', color=INK, zorder=3)
     for k, (x, y, t) in enumerate(feats, 1):
         rbox(x, y, 34, 6.2, 'white', ST[2][2], lw=1.0, r=0.8, z=3)
@@ -107,7 +107,7 @@ def draw(out=P):
     for x, head, body in ((5, 'Training', 'pre-migration baseline\nonly (classical KX,\nECDSA, no ECH)\n\nthresholds at 1 % and\n'
                                           '5 % FPR on baseline\nbenign flows'),
                           (43, 'Testing', 'all 24 configurations\n(main fold; 3 folds and\n5 seeds as checks)\n\nLightGBM, random forest,\n'
-                                          'MLP, Isolation Forest,\nbyte CNN; JA3/JA4\ninventories')):
+                                          'MLP; 4 anomaly detectors;\nbyte CNN, SeqCNN, BiGRU;\nJA3/JA4 inventories')):
         rbox(x, 5, 32, 30, 'white', ST[3][2], lw=1.3, r=1.2, z=2)
         ax.text(x + 16, 31.8, head, ha='center', va='center', fontsize=FH, weight='bold', color=INK, zorder=3)
         ax.text(x + 16, 28.8, body, ha='center', va='top', fontsize=FB, color=INK, linespacing=1.25, zorder=3)
@@ -115,10 +115,10 @@ def draw(out=P):
 
     # ------------------------------------------------------------------ Stage 4
     panel(82, 2, 76, 41, 4, 'Stage 4: Shift, uneven migration, repairs')
-    boxes = [(27.8, 6.6, 'Shift accounting', 'PSI, KS; label-free shift alarm'),
+    boxes = [(27.8, 6.6, 'Shift accounting', 'PSI, exact KS; random and contiguous windows'),
              (20.6, 6.6, 'Uneven client migration', 'benign-first, attacker-first, staggered'),
-             (10.6, 9.4, 'Repairs', 'R0 threshold reset   R1 post-handshake\nR2 few-shot retraining   R3 full retraining'),
-             (3.4, 6.6, 'Robustness', 'base rates, seeds, padded attacks')]
+             (10.6, 9.4, 'Repairs', 'R0 threshold reset   R1, R1c post-handshake\nR2 few-shot retraining   R3 full retraining'),
+             (3.4, 6.6, 'Robustness', 'overlap, padding, evasion, chain/resume/loss')]
     for y, h, t_, s in boxes:
         rbox(90, y, 66, h, 'white', ST[4][2], lw=1.2, r=1.0, z=2)
         ax.text(92, y + h - 2.0, t_, ha='left', va='center', fontsize=FH, weight='bold', color=INK, zorder=3)

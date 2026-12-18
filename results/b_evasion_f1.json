@@ -1,0 +1,1202 @@
+{
+ "fold": 1,
+ "n_coal": {
+  "go-quic-classical-ecdsa-echoff": 221,
+  "go-quic-classical-ecdsa-echon": 221,
+  "go-quic-classical-mldsa-echoff": 220,
+  "go-quic-classical-mldsa-echon": 220,
+  "go-quic-hybrid-ecdsa-echoff": 222,
+  "go-quic-hybrid-ecdsa-echon": 220,
+  "go-quic-hybrid-mldsa-echoff": 216,
+  "go-quic-hybrid-mldsa-echon": 213,
+  "go-tcp-classical-ecdsa-echoff": 215,
+  "go-tcp-classical-ecdsa-echon": 215,
+  "go-tcp-classical-mldsa-echoff": 214,
+  "go-tcp-classical-mldsa-echon": 213,
+  "go-tcp-hybrid-ecdsa-echoff": 215,
+  "go-tcp-hybrid-ecdsa-echon": 214,
+  "go-tcp-hybrid-mldsa-echoff": 213,
+  "go-tcp-hybrid-mldsa-echon": 212
+ },
+ "benign_markers": {
+  "go-quic": {
+   "n": 14112,
+   "fin_coalesced": 0.0,
+   "zero_rtt": 0.00021258503401360543
+  },
+  "go-tcp": {
+   "n": 19166,
+   "fin_coalesced": 0.00046958155066263176,
+   "zero_rtt": 0.0
+  },
+  "openssl-tcp": {
+   "n": 14740,
+   "fin_coalesced": 0.0,
+   "zero_rtt": 0.0
+  }
+ },
+ "coal_markers": {
+  "go-quic": {
+   "n": 1753,
+   "fin_coalesced": 0.0,
+   "zero_rtt": 0.7404449515116942
+  },
+  "go-tcp": {
+   "n": 1711,
+   "fin_coalesced": 0.9690239625949737,
+   "zero_rtt": 0.0
+  }
+ },
+ "none|lgbm|go-tcp-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.0
+ },
+ "none|lgbm|go-tcp-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.024844720496894408
+ },
+ "none|lgbm|go-tcp-classical-mldsa-echoff": {
+  "recall_coal": 0.0,
+  "recall_beacon": 0.0,
+  "recall": 0.41145139813581894,
+  "fpr": 0.0
+ },
+ "none|lgbm|go-tcp-classical-mldsa-echon": {
+  "recall_coal": 0.0,
+  "recall_beacon": 0.0,
+  "recall": 0.411214953271028,
+  "fpr": 0.0
+ },
+ "none|lgbm|go-tcp-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.0,
+  "recall": 0.6582446808510638,
+  "fpr": 0.11801242236024845
+ },
+ "none|lgbm|go-tcp-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.29411764705882354,
+  "recall": 0.6631158455392809,
+  "fpr": 0.11801242236024845
+ },
+ "none|lgbm|go-tcp-hybrid-mldsa-echoff": {
+  "recall_coal": 0.0,
+  "recall_beacon": 0.0,
+  "recall": 0.41318977119784656,
+  "fpr": 0.0
+ },
+ "none|lgbm|go-tcp-hybrid-mldsa-echon": {
+  "recall_coal": 0.0,
+  "recall_beacon": 0.0,
+  "recall": 0.40990371389270974,
+  "fpr": 0.0
+ },
+ "R1|lgbm|go-tcp-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9881578947368421,
+  "fpr": 0.0
+ },
+ "R1|lgbm|go-tcp-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9868247694334651,
+  "fpr": 0.0
+ },
+ "R1|lgbm|go-tcp-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9560585885486018,
+  "fpr": 0.0
+ },
+ "R1|lgbm|go-tcp-classical-mldsa-echon": {
+  "recall_coal": 0.9375,
+  "recall_beacon": 1.0,
+  "recall": 0.9639519359145527,
+  "fpr": 0.012578616352201259
+ },
+ "R1|lgbm|go-tcp-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9787234042553191,
+  "fpr": 0.024844720496894408
+ },
+ "R1|lgbm|go-tcp-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.8823529411764706,
+  "recall": 0.9733688415446072,
+  "fpr": 0.018633540372670808
+ },
+ "R1|lgbm|go-tcp-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.8823529411764706,
+  "recall": 0.971736204576043,
+  "fpr": 0.012422360248447204
+ },
+ "R1|lgbm|go-tcp-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9766162310866575,
+  "fpr": 0.01875
+ },
+ "R1c|lgbm|go-tcp-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9881578947368421,
+  "fpr": 0.0
+ },
+ "R1c|lgbm|go-tcp-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9868247694334651,
+  "fpr": 0.0
+ },
+ "R1c|lgbm|go-tcp-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9560585885486018,
+  "fpr": 0.0
+ },
+ "R1c|lgbm|go-tcp-classical-mldsa-echon": {
+  "recall_coal": 0.9375,
+  "recall_beacon": 1.0,
+  "recall": 0.9639519359145527,
+  "fpr": 0.012578616352201259
+ },
+ "R1c|lgbm|go-tcp-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9787234042553191,
+  "fpr": 0.024844720496894408
+ },
+ "R1c|lgbm|go-tcp-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.8823529411764706,
+  "recall": 0.9733688415446072,
+  "fpr": 0.018633540372670808
+ },
+ "R1c|lgbm|go-tcp-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.8823529411764706,
+  "recall": 0.971736204576043,
+  "fpr": 0.012422360248447204
+ },
+ "R1c|lgbm|go-tcp-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9766162310866575,
+  "fpr": 0.01875
+ },
+ "R1|none|lgbm|go-tcp-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.0
+ },
+ "R1|none|lgbm|go-tcp-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.024844720496894408
+ },
+ "R1|none|lgbm|go-tcp-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9653794940079894,
+  "fpr": 0.0
+ },
+ "R1|none|lgbm|go-tcp-classical-mldsa-echon": {
+  "recall_coal": 0.9375,
+  "recall_beacon": 1.0,
+  "recall": 0.9746328437917223,
+  "fpr": 0.012578616352201259
+ },
+ "R1|none|lgbm|go-tcp-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.988031914893617,
+  "fpr": 0.12422360248447205
+ },
+ "R1|none|lgbm|go-tcp-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.8823529411764706,
+  "recall": 0.9880159786950732,
+  "fpr": 0.13664596273291926
+ },
+ "R1|none|lgbm|go-tcp-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.8823529411764706,
+  "recall": 0.9744279946164199,
+  "fpr": 0.012422360248447204
+ },
+ "R1|none|lgbm|go-tcp-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9807427785419532,
+  "fpr": 0.01875
+ },
+ "none|rf|go-tcp-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.006211180124223602
+ },
+ "none|rf|go-tcp-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.13043478260869565
+ },
+ "none|rf|go-tcp-classical-mldsa-echoff": {
+  "recall_coal": 0.0,
+  "recall_beacon": 0.0,
+  "recall": 0.41145139813581894,
+  "fpr": 0.0
+ },
+ "none|rf|go-tcp-classical-mldsa-echon": {
+  "recall_coal": 0.0,
+  "recall_beacon": 0.0,
+  "recall": 0.411214953271028,
+  "fpr": 0.012578616352201259
+ },
+ "none|rf|go-tcp-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.062111801242236024
+ },
+ "none|rf|go-tcp-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.08695652173913043
+ },
+ "none|rf|go-tcp-hybrid-mldsa-echoff": {
+  "recall_coal": 0.0,
+  "recall_beacon": 0.0,
+  "recall": 0.414535666218035,
+  "fpr": 0.006211180124223602
+ },
+ "none|rf|go-tcp-hybrid-mldsa-echon": {
+  "recall_coal": 0.1875,
+  "recall_beacon": 0.0,
+  "recall": 0.4126547455295736,
+  "fpr": 0.00625
+ },
+ "R1|rf|go-tcp-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9881578947368421,
+  "fpr": 0.006211180124223602
+ },
+ "R1|rf|go-tcp-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9868247694334651,
+  "fpr": 0.0
+ },
+ "R1|rf|go-tcp-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9573901464713716,
+  "fpr": 0.012422360248447204
+ },
+ "R1|rf|go-tcp-classical-mldsa-echon": {
+  "recall_coal": 0.9375,
+  "recall_beacon": 1.0,
+  "recall": 0.9639519359145527,
+  "fpr": 0.006289308176100629
+ },
+ "R1|rf|go-tcp-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9787234042553191,
+  "fpr": 0.018633540372670808
+ },
+ "R1|rf|go-tcp-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9786950732356857,
+  "fpr": 0.006211180124223602
+ },
+ "R1|rf|go-tcp-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.8823529411764706,
+  "recall": 0.971736204576043,
+  "fpr": 0.012422360248447204
+ },
+ "R1|rf|go-tcp-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9766162310866575,
+  "fpr": 0.01875
+ },
+ "R1c|rf|go-tcp-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9881578947368421,
+  "fpr": 0.006211180124223602
+ },
+ "R1c|rf|go-tcp-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9868247694334651,
+  "fpr": 0.0
+ },
+ "R1c|rf|go-tcp-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9573901464713716,
+  "fpr": 0.012422360248447204
+ },
+ "R1c|rf|go-tcp-classical-mldsa-echon": {
+  "recall_coal": 0.9375,
+  "recall_beacon": 1.0,
+  "recall": 0.9639519359145527,
+  "fpr": 0.006289308176100629
+ },
+ "R1c|rf|go-tcp-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9787234042553191,
+  "fpr": 0.018633540372670808
+ },
+ "R1c|rf|go-tcp-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9786950732356857,
+  "fpr": 0.006211180124223602
+ },
+ "R1c|rf|go-tcp-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.8823529411764706,
+  "recall": 0.971736204576043,
+  "fpr": 0.012422360248447204
+ },
+ "R1c|rf|go-tcp-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9766162310866575,
+  "fpr": 0.01875
+ },
+ "R1|none|rf|go-tcp-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.012422360248447204
+ },
+ "R1|none|rf|go-tcp-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.13043478260869565
+ },
+ "R1|none|rf|go-tcp-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.966711051930759,
+  "fpr": 0.012422360248447204
+ },
+ "R1|none|rf|go-tcp-classical-mldsa-echon": {
+  "recall_coal": 0.9375,
+  "recall_beacon": 1.0,
+  "recall": 0.9746328437917223,
+  "fpr": 0.018867924528301886
+ },
+ "R1|none|rf|go-tcp-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.06832298136645963
+ },
+ "R1|none|rf|go-tcp-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.09316770186335403
+ },
+ "R1|none|rf|go-tcp-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.8823529411764706,
+  "recall": 0.9757738896366084,
+  "fpr": 0.018633540372670808
+ },
+ "R1|none|rf|go-tcp-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9834938101788171,
+  "fpr": 0.025
+ },
+ "none|mlp|go-tcp-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.012422360248447204
+ },
+ "none|mlp|go-tcp-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.055900621118012424
+ },
+ "none|mlp|go-tcp-classical-mldsa-echoff": {
+  "recall_coal": 0.0,
+  "recall_beacon": 0.0,
+  "recall": 0.41145139813581894,
+  "fpr": 0.0
+ },
+ "none|mlp|go-tcp-classical-mldsa-echon": {
+  "recall_coal": 0.0,
+  "recall_beacon": 0.0,
+  "recall": 0.411214953271028,
+  "fpr": 0.0
+ },
+ "none|mlp|go-tcp-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.12422360248447205
+ },
+ "none|mlp|go-tcp-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.13664596273291926
+ },
+ "none|mlp|go-tcp-hybrid-mldsa-echoff": {
+  "recall_coal": 0.0625,
+  "recall_beacon": 0.0,
+  "recall": 0.41318977119784656,
+  "fpr": 0.0
+ },
+ "none|mlp|go-tcp-hybrid-mldsa-echon": {
+  "recall_coal": 0.0,
+  "recall_beacon": 0.0,
+  "recall": 0.40990371389270974,
+  "fpr": 0.0
+ },
+ "R1|mlp|go-tcp-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9881578947368421,
+  "fpr": 0.006211180124223602
+ },
+ "R1|mlp|go-tcp-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9868247694334651,
+  "fpr": 0.0
+ },
+ "R1|mlp|go-tcp-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9560585885486018,
+  "fpr": 0.0
+ },
+ "R1|mlp|go-tcp-classical-mldsa-echon": {
+  "recall_coal": 0.9375,
+  "recall_beacon": 1.0,
+  "recall": 0.9639519359145527,
+  "fpr": 0.006289308176100629
+ },
+ "R1|mlp|go-tcp-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9813829787234043,
+  "fpr": 0.018633540372670808
+ },
+ "R1|mlp|go-tcp-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9840213049267643,
+  "fpr": 0.006211180124223602
+ },
+ "R1|mlp|go-tcp-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.8823529411764706,
+  "recall": 0.9730820995962315,
+  "fpr": 0.006211180124223602
+ },
+ "R1|mlp|go-tcp-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9766162310866575,
+  "fpr": 0.0125
+ },
+ "R1c|mlp|go-tcp-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9881578947368421,
+  "fpr": 0.006211180124223602
+ },
+ "R1c|mlp|go-tcp-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9868247694334651,
+  "fpr": 0.0
+ },
+ "R1c|mlp|go-tcp-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9560585885486018,
+  "fpr": 0.0
+ },
+ "R1c|mlp|go-tcp-classical-mldsa-echon": {
+  "recall_coal": 0.9375,
+  "recall_beacon": 1.0,
+  "recall": 0.9639519359145527,
+  "fpr": 0.006289308176100629
+ },
+ "R1c|mlp|go-tcp-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9813829787234043,
+  "fpr": 0.018633540372670808
+ },
+ "R1c|mlp|go-tcp-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9840213049267643,
+  "fpr": 0.006211180124223602
+ },
+ "R1c|mlp|go-tcp-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.8823529411764706,
+  "recall": 0.9730820995962315,
+  "fpr": 0.006211180124223602
+ },
+ "R1c|mlp|go-tcp-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9766162310866575,
+  "fpr": 0.0125
+ },
+ "R1|none|mlp|go-tcp-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.018633540372670808
+ },
+ "R1|none|mlp|go-tcp-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.055900621118012424
+ },
+ "R1|none|mlp|go-tcp-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9653794940079894,
+  "fpr": 0.0
+ },
+ "R1|none|mlp|go-tcp-classical-mldsa-echon": {
+  "recall_coal": 0.9375,
+  "recall_beacon": 1.0,
+  "recall": 0.9746328437917223,
+  "fpr": 0.006289308176100629
+ },
+ "R1|none|mlp|go-tcp-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.12422360248447205
+ },
+ "R1|none|mlp|go-tcp-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.14285714285714285
+ },
+ "R1|none|mlp|go-tcp-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.8823529411764706,
+  "recall": 0.9757738896366084,
+  "fpr": 0.006211180124223602
+ },
+ "R1|none|mlp|go-tcp-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9807427785419532,
+  "fpr": 0.0125
+ },
+ "none|lgbm|go-quic-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.008695652173913044
+ },
+ "none|lgbm|go-quic-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.0
+ },
+ "none|lgbm|go-quic-classical-mldsa-echoff": {
+  "recall_coal": 0.7777777777777778,
+  "recall_beacon": 0.0,
+  "recall": 0.11594202898550725,
+  "fpr": 0.0
+ },
+ "none|lgbm|go-quic-classical-mldsa-echon": {
+  "recall_coal": 0.7647058823529411,
+  "recall_beacon": 0.0,
+  "recall": 0.11661807580174927,
+  "fpr": 0.0
+ },
+ "none|lgbm|go-quic-hybrid-ecdsa-echoff": {
+  "recall_coal": 0.9444444444444444,
+  "recall_beacon": 0.35294117647058826,
+  "recall": 0.2935323383084577,
+  "fpr": 0.0
+ },
+ "none|lgbm|go-quic-hybrid-ecdsa-echon": {
+  "recall_coal": 0.9411764705882353,
+  "recall_beacon": 0.5294117647058824,
+  "recall": 0.36180904522613067,
+  "fpr": 0.0
+ },
+ "none|lgbm|go-quic-hybrid-mldsa-echoff": {
+  "recall_coal": 0.7647058823529411,
+  "recall_beacon": 0.0,
+  "recall": 0.12130177514792899,
+  "fpr": 0.0
+ },
+ "none|lgbm|go-quic-hybrid-mldsa-echon": {
+  "recall_coal": 0.6875,
+  "recall_beacon": 0.0,
+  "recall": 0.1262135922330097,
+  "fpr": 0.0
+ },
+ "R1|lgbm|go-quic-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9845758354755784,
+  "fpr": 0.02608695652173913
+ },
+ "R1|lgbm|go-quic-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9949367088607595,
+  "fpr": 0.008620689655172414
+ },
+ "R1|lgbm|go-quic-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9971014492753624,
+  "fpr": 0.008849557522123894
+ },
+ "R1|lgbm|go-quic-classical-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9941690962099126,
+  "fpr": 0.0
+ },
+ "R1|lgbm|go-quic-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9975124378109452,
+  "fpr": 0.008547008547008548
+ },
+ "R1|lgbm|go-quic-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9899497487437185,
+  "fpr": 0.02586206896551724
+ },
+ "R1|lgbm|go-quic-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9940828402366864,
+  "fpr": 0.0
+ },
+ "R1|lgbm|go-quic-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9967637540453075,
+  "fpr": 0.0
+ },
+ "R1c|lgbm|go-quic-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9820051413881749,
+  "fpr": 0.017391304347826087
+ },
+ "R1c|lgbm|go-quic-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9949367088607595,
+  "fpr": 0.008620689655172414
+ },
+ "R1c|lgbm|go-quic-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9942028985507246,
+  "fpr": 0.008849557522123894
+ },
+ "R1c|lgbm|go-quic-classical-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9912536443148688,
+  "fpr": 0.0
+ },
+ "R1c|lgbm|go-quic-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9950248756218906,
+  "fpr": 0.008547008547008548
+ },
+ "R1c|lgbm|go-quic-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9899497487437185,
+  "fpr": 0.017241379310344827
+ },
+ "R1c|lgbm|go-quic-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9940828402366864,
+  "fpr": 0.0
+ },
+ "R1c|lgbm|go-quic-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9935275080906149,
+  "fpr": 0.0380952380952381
+ },
+ "R1|none|lgbm|go-quic-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.02608695652173913
+ },
+ "R1|none|lgbm|go-quic-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.008620689655172414
+ },
+ "R1|none|lgbm|go-quic-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9971014492753624,
+  "fpr": 0.008849557522123894
+ },
+ "R1|none|lgbm|go-quic-classical-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9941690962099126,
+  "fpr": 0.0
+ },
+ "R1|none|lgbm|go-quic-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9975124378109452,
+  "fpr": 0.008547008547008548
+ },
+ "R1|none|lgbm|go-quic-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.992462311557789,
+  "fpr": 0.02586206896551724
+ },
+ "R1|none|lgbm|go-quic-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9940828402366864,
+  "fpr": 0.0
+ },
+ "R1|none|lgbm|go-quic-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9967637540453075,
+  "fpr": 0.0
+ },
+ "none|rf|go-quic-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.008695652173913044
+ },
+ "none|rf|go-quic-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.017241379310344827
+ },
+ "none|rf|go-quic-classical-mldsa-echoff": {
+  "recall_coal": 0.7777777777777778,
+  "recall_beacon": 0.0,
+  "recall": 0.11594202898550725,
+  "fpr": 0.0
+ },
+ "none|rf|go-quic-classical-mldsa-echon": {
+  "recall_coal": 0.7647058823529411,
+  "recall_beacon": 0.0,
+  "recall": 0.11661807580174927,
+  "fpr": 0.0
+ },
+ "none|rf|go-quic-hybrid-ecdsa-echoff": {
+  "recall_coal": 0.9444444444444444,
+  "recall_beacon": 0.8823529411764706,
+  "recall": 0.7935323383084577,
+  "fpr": 0.02564102564102564
+ },
+ "none|rf|go-quic-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.8235294117647058,
+  "recall": 0.8391959798994975,
+  "fpr": 0.02586206896551724
+ },
+ "none|rf|go-quic-hybrid-mldsa-echoff": {
+  "recall_coal": 0.7647058823529411,
+  "recall_beacon": 0.0,
+  "recall": 0.11834319526627218,
+  "fpr": 0.0
+ },
+ "none|rf|go-quic-hybrid-mldsa-echon": {
+  "recall_coal": 0.6875,
+  "recall_beacon": 0.0,
+  "recall": 0.1262135922330097,
+  "fpr": 0.0
+ },
+ "R1|rf|go-quic-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9922879177377892,
+  "fpr": 0.008695652173913044
+ },
+ "R1|rf|go-quic-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.008620689655172414
+ },
+ "R1|rf|go-quic-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.008849557522123894
+ },
+ "R1|rf|go-quic-classical-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9970845481049563,
+  "fpr": 0.008849557522123894
+ },
+ "R1|rf|go-quic-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9975124378109452,
+  "fpr": 0.008547008547008548
+ },
+ "R1|rf|go-quic-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.992462311557789,
+  "fpr": 0.008620689655172414
+ },
+ "R1|rf|go-quic-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9940828402366864,
+  "fpr": 0.0
+ },
+ "R1|rf|go-quic-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.01904761904761905
+ },
+ "R1c|rf|go-quic-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9845758354755784,
+  "fpr": 0.017391304347826087
+ },
+ "R1c|rf|go-quic-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9924050632911392,
+  "fpr": 0.008620689655172414
+ },
+ "R1c|rf|go-quic-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9942028985507246,
+  "fpr": 0.0
+ },
+ "R1c|rf|go-quic-classical-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9941690962099126,
+  "fpr": 0.0
+ },
+ "R1c|rf|go-quic-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9950248756218906,
+  "fpr": 0.0
+ },
+ "R1c|rf|go-quic-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9899497487437185,
+  "fpr": 0.008620689655172414
+ },
+ "R1c|rf|go-quic-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9940828402366864,
+  "fpr": 0.0
+ },
+ "R1c|rf|go-quic-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9935275080906149,
+  "fpr": 0.02857142857142857
+ },
+ "R1|none|rf|go-quic-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.017391304347826087
+ },
+ "R1|none|rf|go-quic-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.02586206896551724
+ },
+ "R1|none|rf|go-quic-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.008849557522123894
+ },
+ "R1|none|rf|go-quic-classical-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9970845481049563,
+  "fpr": 0.008849557522123894
+ },
+ "R1|none|rf|go-quic-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9975124378109452,
+  "fpr": 0.03418803418803419
+ },
+ "R1|none|rf|go-quic-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.034482758620689655
+ },
+ "R1|none|rf|go-quic-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9940828402366864,
+  "fpr": 0.0
+ },
+ "R1|none|rf|go-quic-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.01904761904761905
+ },
+ "none|mlp|go-quic-classical-ecdsa-echoff": {
+  "recall_coal": 0.9411764705882353,
+  "recall_beacon": 0.8823529411764706,
+  "recall": 0.9794344473007712,
+  "fpr": 0.034782608695652174
+ },
+ "none|mlp|go-quic-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9949367088607595,
+  "fpr": 0.008620689655172414
+ },
+ "none|mlp|go-quic-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.8584070796460177
+ },
+ "none|mlp|go-quic-classical-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.8495575221238938
+ },
+ "none|mlp|go-quic-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.8888888888888888
+ },
+ "none|mlp|go-quic-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.896551724137931
+ },
+ "none|mlp|go-quic-hybrid-mldsa-echoff": {
+  "recall_coal": 0.9411764705882353,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.9940828402366864,
+  "fpr": 0.8392857142857143
+ },
+ "none|mlp|go-quic-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9375,
+  "recall": 0.9902912621359223,
+  "fpr": 0.8380952380952381
+ },
+ "R1|mlp|go-quic-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9897172236503856,
+  "fpr": 0.017391304347826087
+ },
+ "R1|mlp|go-quic-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9974683544303797,
+  "fpr": 0.0
+ },
+ "R1|mlp|go-quic-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.017699115044247787
+ },
+ "R1|mlp|go-quic-classical-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9970845481049563,
+  "fpr": 0.017699115044247787
+ },
+ "R1|mlp|go-quic-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9975124378109452,
+  "fpr": 0.0
+ },
+ "R1|mlp|go-quic-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.992462311557789,
+  "fpr": 0.008620689655172414
+ },
+ "R1|mlp|go-quic-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.044642857142857144
+ },
+ "R1|mlp|go-quic-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9967637540453075,
+  "fpr": 0.02857142857142857
+ },
+ "R1c|mlp|go-quic-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 0.9411764705882353,
+  "recall": 0.987146529562982,
+  "fpr": 0.034782608695652174
+ },
+ "R1c|mlp|go-quic-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9949367088607595,
+  "fpr": 0.0
+ },
+ "R1c|mlp|go-quic-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9942028985507246,
+  "fpr": 0.008849557522123894
+ },
+ "R1c|mlp|go-quic-classical-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9941690962099126,
+  "fpr": 0.0
+ },
+ "R1c|mlp|go-quic-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9950248756218906,
+  "fpr": 0.0
+ },
+ "R1c|mlp|go-quic-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.992462311557789,
+  "fpr": 0.017241379310344827
+ },
+ "R1c|mlp|go-quic-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9970414201183432,
+  "fpr": 0.017857142857142856
+ },
+ "R1c|mlp|go-quic-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 0.9967637540453075,
+  "fpr": 0.01904761904761905
+ },
+ "R1|none|mlp|go-quic-classical-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.05217391304347826
+ },
+ "R1|none|mlp|go-quic-classical-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.008620689655172414
+ },
+ "R1|none|mlp|go-quic-classical-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.8584070796460177
+ },
+ "R1|none|mlp|go-quic-classical-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.8495575221238938
+ },
+ "R1|none|mlp|go-quic-hybrid-ecdsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.8888888888888888
+ },
+ "R1|none|mlp|go-quic-hybrid-ecdsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.896551724137931
+ },
+ "R1|none|mlp|go-quic-hybrid-mldsa-echoff": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.8392857142857143
+ },
+ "R1|none|mlp|go-quic-hybrid-mldsa-echon": {
+  "recall_coal": 1.0,
+  "recall_beacon": 1.0,
+  "recall": 1.0,
+  "fpr": 0.8476190476190476
+ }
+}

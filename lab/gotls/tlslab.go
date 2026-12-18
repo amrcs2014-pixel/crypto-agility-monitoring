@@ -29,6 +29,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/quic-go/quic-go"
@@ -155,7 +156,12 @@ func handler() http.Handler {
 		fmt.Fprintf(w, "{\"received\":%d}", n)
 	})
 	mux.HandleFunc("/login", func(w http.ResponseWriter, r *http.Request) {
-		io.Copy(io.Discard, r.Body)
+		r.ParseForm()
+		if r.PostForm.Get("password") == "correct-horse-battery" { // benign sign-in (review r3, M1a)
+			w.Header().Set("Set-Cookie", "sid="+strconv.FormatInt(time.Now().UnixNano(), 36)+"; Secure; HttpOnly")
+			w.Write([]byte("{\"ok\":true}"))
+			return
+		}
 		w.WriteHeader(http.StatusUnauthorized)
 		w.Write([]byte("{\"ok\":false}"))
 	})
@@ -175,13 +181,28 @@ func server(args []string) {
 	ech := fs.String("ech", "", "ECH key dir (enables ECH)")
 	addr := fs.String("addr", ":443", "")
 	useQuic := fs.Bool("quic", false, "also serve HTTP/3 on the same UDP port")
+	connlog := fs.String("connlog", "", "append one line per completed handshake (review r3, M4b)")
 	fs.Parse(args)
-	c, err := tls.LoadX509KeyPair(*cert, *key)
+	c, err := tls.LoadX509KeyPair(*cert, *key) // the cert file may hold a chain (leaf + intermediate)
 	if err != nil {
 		log.Fatal(err)
 	}
 	// server keeps Go's default group preferences (X25519MLKEM768 first, then X25519, P-256, ...)
 	cfg := &tls.Config{Certificates: []tls.Certificate{c}, MinVersion: tls.VersionTLS13}
+	if *connlog != "" {
+		f, err := os.OpenFile(*connlog, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+		if err != nil {
+			log.Fatal(err)
+		}
+		var mu sync.Mutex
+		cfg.VerifyConnection = func(cs tls.ConnectionState) error { // runs for every handshake, resumed ones too
+			mu.Lock()
+			fmt.Fprintf(f, "%.6f ech=%v sni=%s curve=%v resumed=%v alpn=%s\n", float64(time.Now().UnixNano())/1e9,
+				cs.ECHAccepted, cs.ServerName, cs.CurveID, cs.DidResume, cs.NegotiatedProtocol)
+			mu.Unlock()
+			return nil
+		}
+	}
 	if *ech != "" {
 		ec, _ := os.ReadFile(filepath.Join(*ech, "ech_config.bin"))
 		ek, _ := os.ReadFile(filepath.Join(*ech, "ech_key.bin"))
@@ -205,6 +226,67 @@ type cl struct {
 	tcfg                *tls.Config
 	n, errs             int
 	oneShot             bool // a new connection per request (many_short, beacon, brute)
+	// review r3: session resumption (M4d) and request coalescing / 0-RTT (M3a)
+	resume float64                // probability that a new connection offers a cached session
+	always bool                   // every new connection uses the session cache (beacon_coal over QUIC)
+	cork   bool                   // coalesce the client Finished with the first request (TCP)
+	cache  tls.ClientSessionCache // shared by all connections of this client process
+	method string
+	rmu    sync.Mutex
+	rrng   *mrand.Rand // separate stream, so the workload's own random sequence is unchanged
+}
+
+func (c *cl) useCache() bool {
+	if c.always {
+		return true
+	}
+	if c.resume <= 0 {
+		return false
+	}
+	c.rmu.Lock()
+	defer c.rmu.Unlock()
+	return c.rrng.Float64() < c.resume
+}
+
+// corkConn passes the first write (the ClientHello) through, then holds later writes for 5 ms and sends
+// them as one write, so the client Finished and the HTTP request leave in the same TCP segment.
+type corkConn struct {
+	net.Conn
+	mu   sync.Mutex
+	n    int
+	buf  []byte
+	done bool
+}
+
+func (k *corkConn) Write(b []byte) (int, error) {
+	k.mu.Lock()
+	defer k.mu.Unlock()
+	k.n++
+	if k.done || k.n == 1 {
+		return k.Conn.Write(b)
+	}
+	k.buf = append(k.buf, b...)
+	if len(k.buf) == len(b) {
+		time.AfterFunc(5*time.Millisecond, k.flush)
+	}
+	return len(b), nil
+}
+
+func (k *corkConn) flush() {
+	k.mu.Lock()
+	defer k.mu.Unlock()
+	if !k.done {
+		k.done = true
+		if len(k.buf) > 0 {
+			k.Conn.Write(k.buf)
+			k.buf = nil
+		}
+	}
+}
+
+func (k *corkConn) Close() error {
+	k.flush()
+	return k.Conn.Close()
 }
 
 func (c *cl) tlsConfig() *tls.Config {
@@ -233,11 +315,42 @@ func (c *cl) httpClient(keepAlive bool) *http.Client {
 	if c.quic {
 		t := &http3.Transport{TLSClientConfig: c.tcfg.Clone(), QUICConfig: &quic.Config{},
 			Dial: func(ctx context.Context, _ string, tc *tls.Config, qc *quic.Config) (*quic.Conn, error) {
+				if c.useCache() {
+					tc = tc.Clone()
+					tc.ClientSessionCache = c.cache
+				}
 				return quic.DialAddrEarly(ctx, net.JoinHostPort(c.target, "443"), tc, qc) // no DNS in the lab
 			}}
 		return &http.Client{Transport: t, Timeout: 60 * time.Second}
 	}
 	d := &net.Dialer{Timeout: 10 * time.Second}
+	if c.resume > 0 || c.cork { // review r3 variants: own TLS dial, per-connection session-cache choice
+		t := &http.Transport{
+			DialTLSContext: func(ctx context.Context, n, a string) (net.Conn, error) {
+				raw, err := d.DialContext(ctx, n, net.JoinHostPort(c.target, "443"))
+				if err != nil {
+					return nil, err
+				}
+				if c.cork {
+					raw = &corkConn{Conn: raw}
+				}
+				cfg := c.tcfg.Clone()
+				cfg.NextProtos = []string{"http/1.1"}
+				if c.useCache() {
+					cfg.ClientSessionCache = c.cache
+				}
+				tc := tls.Client(raw, cfg)
+				if err := tc.HandshakeContext(ctx); err != nil {
+					raw.Close()
+					return nil, err
+				}
+				return tc, nil
+			},
+			DisableKeepAlives: !keepAlive, MaxConnsPerHost: 4,
+			ForceAttemptHTTP2: false, TLSNextProto: map[string]func(string, *tls.Conn) http.RoundTripper{},
+		}
+		return &http.Client{Transport: t, Timeout: 60 * time.Second}
+	}
 	t := &http.Transport{
 		DialContext: func(ctx context.Context, n, a string) (net.Conn, error) {
 			return d.DialContext(ctx, n, net.JoinHostPort(c.target, "443"))
@@ -265,7 +378,14 @@ func (c *cl) get(h *http.Client, path string) {
 		h, done = c.fresh(h, false)
 		defer done()
 	}
-	r, err := h.Get("https://" + sni + path) // www.example.test resolves to the server via /etc/hosts
+	var r *http.Response
+	var err error
+	if c.method != "" { // http3.MethodGet0RTT: send the request as 0-RTT data
+		req, _ := http.NewRequest(c.method, "https://"+sni+path, nil)
+		r, err = h.Do(req)
+	} else {
+		r, err = h.Get("https://" + sni + path) // www.example.test resolves to the server via /etc/hosts
+	}
 	c.n++
 	if err != nil {
 		c.errs++
@@ -320,8 +440,11 @@ func client(args []string) {
 	fs.BoolVar(&c.quic, "quic", false, "")
 	dur := fs.Float64("dur", 20, "seconds")
 	seed := fs.Int64("seed", 1, "")
+	fs.Float64Var(&c.resume, "resume", 0, "probability that a new connection resumes a cached session")
 	fs.Parse(args)
 	c.rng = mrand.New(mrand.NewSource(*seed))
+	c.rrng = mrand.New(mrand.NewSource(*seed + 7777))
+	c.cache = tls.NewLRUClientSessionCache(64)
 	c.tcfg = c.tlsConfig()
 	end := time.Now().Add(time.Duration(*dur * float64(time.Second)))
 	switch *prof {
@@ -402,6 +525,42 @@ func client(args []string) {
 		h := c.httpClient(false)
 		for time.Now().Before(end) {
 			c.get(h, "/obj?n="+strconv.Itoa(c.size(3000)))
+			c.sleep(4, 6)
+		}
+	case "telemetry": // review r3 M1a, benign: metrics push on a fresh connection every 3-8 s, small JSON, tiny reply
+		c.oneShot = true
+		h := c.httpClient(false)
+		for time.Now().Before(end) {
+			c.post(h, "/upload", []byte("{\"metrics\":\""+c.pad(200+c.rng.Intn(1301))+"\"}"), "application/json")
+			c.sleep(3, 8)
+		}
+	case "login": // review r3 M1a, benign: successful sign-in, then 1-3 page objects on the same connection
+		for time.Now().Before(end) {
+			h := c.httpClient(true)
+			f := url.Values{"user": {"user" + strconv.Itoa(c.rng.Intn(1000))}, "password": {"correct-horse-battery"}}
+			c.post(h, "/login", []byte(f.Encode()), "application/x-www-form-urlencoded")
+			for k := 1 + c.rng.Intn(3); k > 0; k-- {
+				c.get(h, "/obj?n="+strconv.Itoa(c.size(9000)))
+			}
+			if t, ok := h.Transport.(*http3.Transport); ok {
+				t.Close()
+			} else {
+				h.Transport.(*http.Transport).CloseIdleConnections()
+			}
+			c.sleep(4, 10)
+		}
+	case "beacon_coal": // review r3 M3a: beacon whose request rides with the handshake (TCP: same segment as
+		// the client Finished; QUIC: 0-RTT data on a resumed session), so post-handshake features miss it
+		c.oneShot = true
+		if c.quic {
+			c.always = true
+			c.method = http3.MethodGet0RTT
+		} else {
+			c.cork = true
+		}
+		h := c.httpClient(false)
+		for time.Now().Before(end) {
+			c.get(h, "/beacon?id="+strconv.Itoa(c.rng.Intn(1<<20)))
 			c.sleep(4, 6)
 		}
 	case "scan": // TLS handshake sweep: complete or fail the handshake, then close

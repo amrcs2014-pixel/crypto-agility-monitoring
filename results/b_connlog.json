@@ -1,0 +1,266 @@
+{
+ "caps_v2/go-quic-classical-ecdsa-echoff": {
+  "handshakes": 11137,
+  "ech_accepted": 0,
+  "resumed": 171,
+  "sni": {
+   "www.example.test": 11137
+  },
+  "curve": {
+   "X25519": 11137
+  }
+ },
+ "caps_v2/go-quic-classical-ecdsa-echon": {
+  "handshakes": 11161,
+  "ech_accepted": 11161,
+  "resumed": 171,
+  "sni": {
+   "www.example.test": 11161
+  },
+  "curve": {
+   "X25519": 11161
+  }
+ },
+ "caps_v2/go-quic-classical-mldsa-echoff": {
+  "handshakes": 9831,
+  "ech_accepted": 0,
+  "resumed": 170,
+  "sni": {
+   "www.example.test": 9831
+  },
+  "curve": {
+   "X25519": 9831
+  }
+ },
+ "caps_v2/go-quic-classical-mldsa-echon": {
+  "handshakes": 9892,
+  "ech_accepted": 9892,
+  "resumed": 170,
+  "sni": {
+   "www.example.test": 9892
+  },
+  "curve": {
+   "X25519": 9892
+  }
+ },
+ "caps_v2/go-quic-hybrid-ecdsa-echoff": {
+  "handshakes": 11292,
+  "ech_accepted": 0,
+  "resumed": 172,
+  "sni": {
+   "www.example.test": 11292
+  },
+  "curve": {
+   "X25519MLKEM768": 11292
+  }
+ },
+ "caps_v2/go-quic-hybrid-ecdsa-echon": {
+  "handshakes": 11239,
+  "ech_accepted": 11239,
+  "resumed": 170,
+  "sni": {
+   "www.example.test": 11239
+  },
+  "curve": {
+   "X25519MLKEM768": 11239
+  }
+ },
+ "caps_v2/go-quic-hybrid-mldsa-echoff": {
+  "handshakes": 9358,
+  "ech_accepted": 0,
+  "resumed": 166,
+  "sni": {
+   "www.example.test": 9358
+  },
+  "curve": {
+   "X25519MLKEM768": 9358
+  }
+ },
+ "caps_v2/go-quic-hybrid-mldsa-echon": {
+  "handshakes": 9025,
+  "ech_accepted": 9025,
+  "resumed": 163,
+  "sni": {
+   "www.example.test": 9025
+  },
+  "curve": {
+   "X25519MLKEM768": 9025
+  }
+ },
+ "caps_v2/go-tcp-classical-ecdsa-echoff": {
+  "handshakes": 12423,
+  "ech_accepted": 0,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 12423
+  },
+  "curve": {
+   "X25519": 12423
+  }
+ },
+ "caps_v2/go-tcp-classical-ecdsa-echon": {
+  "handshakes": 12380,
+  "ech_accepted": 12380,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 12380
+  },
+  "curve": {
+   "X25519": 12380
+  }
+ },
+ "caps_v2/go-tcp-classical-mldsa-echoff": {
+  "handshakes": 12250,
+  "ech_accepted": 0,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 12250
+  },
+  "curve": {
+   "X25519": 12250
+  }
+ },
+ "caps_v2/go-tcp-classical-mldsa-echon": {
+  "handshakes": 12215,
+  "ech_accepted": 12215,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 12215
+  },
+  "curve": {
+   "X25519": 12215
+  }
+ },
+ "caps_v2/go-tcp-hybrid-ecdsa-echoff": {
+  "handshakes": 12298,
+  "ech_accepted": 0,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 12298
+  },
+  "curve": {
+   "X25519MLKEM768": 12298
+  }
+ },
+ "caps_v2/go-tcp-hybrid-ecdsa-echon": {
+  "handshakes": 12282,
+  "ech_accepted": 12282,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 12282
+  },
+  "curve": {
+   "X25519MLKEM768": 12282
+  }
+ },
+ "caps_v2/go-tcp-hybrid-mldsa-echoff": {
+  "handshakes": 12151,
+  "ech_accepted": 0,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 12151
+  },
+  "curve": {
+   "X25519MLKEM768": 12151
+  }
+ },
+ "caps_v2/go-tcp-hybrid-mldsa-echon": {
+  "handshakes": 12070,
+  "ech_accepted": 12070,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 12070
+  },
+  "curve": {
+   "X25519MLKEM768": 12070
+  }
+ },
+ "caps_v2/openssl-tcp-classical-ecdsa-echoff": {
+  "handshakes": 11220,
+  "ech_accepted": 0,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 11220
+  },
+  "curve": {
+   "X25519": 11220
+  }
+ },
+ "caps_v2/openssl-tcp-classical-ecdsa-echon": {
+  "handshakes": 11261,
+  "ech_accepted": 11261,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 11261
+  },
+  "curve": {
+   "X25519": 11261
+  }
+ },
+ "caps_v2/openssl-tcp-classical-mldsa-echoff": {
+  "handshakes": 11218,
+  "ech_accepted": 0,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 11218
+  },
+  "curve": {
+   "X25519": 11218
+  }
+ },
+ "caps_v2/openssl-tcp-classical-mldsa-echon": {
+  "handshakes": 11027,
+  "ech_accepted": 11027,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 11027
+  },
+  "curve": {
+   "X25519": 11027
+  }
+ },
+ "caps_v2/openssl-tcp-hybrid-ecdsa-echoff": {
+  "handshakes": 10715,
+  "ech_accepted": 0,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 10715
+  },
+  "curve": {
+   "X25519MLKEM768": 10715
+  }
+ },
+ "caps_v2/openssl-tcp-hybrid-ecdsa-echon": {
+  "handshakes": 10710,
+  "ech_accepted": 10710,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 10710
+  },
+  "curve": {
+   "X25519MLKEM768": 10710
+  }
+ },
+ "caps_v2/openssl-tcp-hybrid-mldsa-echoff": {
+  "handshakes": 10612,
+  "ech_accepted": 0,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 10612
+  },
+  "curve": {
+   "X25519MLKEM768": 10612
+  }
+ },
+ "caps_v2/openssl-tcp-hybrid-mldsa-echon": {
+  "handshakes": 10490,
+  "ech_accepted": 10490,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 10490
+  },
+  "curve": {
+   "X25519MLKEM768": 10490
+  }
+ }
+}

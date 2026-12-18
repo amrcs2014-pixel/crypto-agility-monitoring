@@ -6,6 +6,10 @@
 2. Factor model: linear probability model of the alert indicator on the three migrations (and their two-way
    interactions) with stack-transport fixed effects and standard errors clustered by run; fitted separately for
    malicious flows (effect on recall) and benign flows (effect on FPR). Coefficients are percentage-point effects.
+3. Review r3 (M5c): the same main-effects models as logistic regressions with cluster-robust standard errors,
+   reported as average marginal effects (AME); fits that fail (e.g. perfect separation) are recorded as such.
+   Holm-Bonferroni adjusted p-values within each family: the migrated cells of one detector and metric (paired
+   bootstrap, two-sided bootstrap p-value) and the three factors of one model.
 Output: results/b_stats.json
 """
 import json
@@ -13,11 +17,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
+from statsmodels.stats.multitest import multipletests
 
 W = Path(__file__).resolve().parents[1]
-R = W / 'results'
-TAGS = ['nfs|lgbm', 'nfs|rf', 'nfs|mlp', 'post|lgbm', 'post|rf', 'post|mlp', 'recal|lgbm', 'recal|rf', 'recal|mlp',
-        'bytecnn', 'iforest|nfs', 'nosplt|lgbm', 'full|lgbm', 'post_nohs|lgbm']
+R = Path(__import__('os').environ.get('BRESULTS', W / 'results'))
+TAGS = ['nfs|lgbm', 'nfs|rf', 'nfs|mlp', 'post|lgbm', 'post|rf', 'post|mlp', 'postc|lgbm', 'postc|rf', 'postc|mlp',
+        'recal|lgbm', 'recal|rf', 'recal|mlp', 'bytecnn', 'seqcnn', 'bigru', 'anomaly|nfs|iforest', 'anomaly|nfs|ocsvm',
+        'anomaly|nfs|knn', 'anomaly|nfs|ae', 'nosplt|lgbm', 'full|lgbm', 'post_nohs|lgbm']
 RNG = np.random.default_rng(19)
 
 
@@ -48,9 +54,19 @@ def paired(df, nboot=2000):
                         continue
                     diff = (jj.alert_c - jj.alert_b).values
                     bs = [diff[RNG.integers(0, len(diff), len(diff))].mean() for _ in range(nboot)]
+                    bs = np.asarray(bs)
+                    pb = float(min(1.0, 2 * min((bs <= 0).mean(), (bs >= 0).mean()))) if diff.any() else 1.0
                     out[f'{tag}|{c}|{met}'] = dict(base=float(jj.alert_b.mean()), value=float(jj.alert_c.mean()),
                                                    diff=float(diff.mean()), lo=float(np.quantile(bs, 0.025)),
-                                                   hi=float(np.quantile(bs, 0.975)), n_runs=int(len(jj)))
+                                                   hi=float(np.quantile(bs, 0.975)), n_runs=int(len(jj)), p=pb)
+    fam = {}
+    for k, v in out.items():
+        tag, c, met = k.rsplit('|', 2)
+        fam.setdefault((tag, met), []).append(k)
+    for ks in fam.values():
+        adj = multipletests([out[k]['p'] for k in ks], method='holm')[1]
+        for k, a in zip(ks, adj):
+            out[k]['p_holm'] = float(a)
     return out
 
 
@@ -85,6 +101,31 @@ def factor_model(df):
                                                 for k in m.params.index if not k.startswith('C(group)')}
                 except Exception as e:
                     out[f'{tag}|{met}|{nm}'] = {'error': repr(e)}
+                key = f'{tag}|{met}|{nm}'
+                if nm != 'inter' and 'error' not in out[key] and 'constant' not in out[key]:
+                    ps = [out[key][t]['p'] for t in ('kx', 'cert', 'ech') if t in out[key]]
+                    for t, a in zip([t for t in ('kx', 'cert', 'ech') if t in out[key]],
+                                    multipletests(ps, method='holm')[1]):
+                        out[key][t]['p_holm'] = float(a)
+                if nm == 'inter':
+                    continue
+                lk = f'{tag}|{met}|logit_{nm}'
+                try:
+                    lm = smf.logit(form, dd_).fit(disp=0, maxiter=200, cov_type='cluster',
+                                                  cov_kwds={'groups': pd.factorize(dd_.run)[0]})
+                    if not lm.mle_retvals.get('converged', True):
+                        raise RuntimeError('did not converge')
+                    me = lm.get_margeff(at='overall').summary_frame()
+                    rows = {}
+                    for t in ('kx', 'cert', 'ech'):
+                        if t in me.index:
+                            r = me.loc[t]
+                            rows[t] = dict(ame=float(r.iloc[0]), lo=float(r.iloc[4]), hi=float(r.iloc[5]), p=float(r.iloc[3]))
+                    for t, a in zip(list(rows), multipletests([r['p'] for r in rows.values()], method='holm')[1]):
+                        rows[t]['p_holm'] = float(a)
+                    out[lk] = rows
+                except Exception as e:
+                    out[lk] = {'error': repr(e)[:200]}
     return out
 
 

@@ -1,0 +1,332 @@
+{
+ "chain/go-quic-classical-ecdsa-echoff": {
+  "handshakes": 4570,
+  "ech_accepted": 0,
+  "resumed": 69,
+  "sni": {
+   "www.example.test": 4570
+  },
+  "curve": {
+   "X25519": 4570
+  }
+ },
+ "chain/go-quic-classical-ecdsa-echon": {
+  "handshakes": 4564,
+  "ech_accepted": 4564,
+  "resumed": 69,
+  "sni": {
+   "www.example.test": 4564
+  },
+  "curve": {
+   "X25519": 4564
+  }
+ },
+ "chain/go-quic-classical-mldsa-echoff": {
+  "handshakes": 4016,
+  "ech_accepted": 0,
+  "resumed": 69,
+  "sni": {
+   "www.example.test": 4016
+  },
+  "curve": {
+   "X25519": 4016
+  }
+ },
+ "chain/go-quic-hybrid-ecdsa-echoff": {
+  "handshakes": 4558,
+  "ech_accepted": 0,
+  "resumed": 69,
+  "sni": {
+   "www.example.test": 4558
+  },
+  "curve": {
+   "X25519MLKEM768": 4558
+  }
+ },
+ "chain/go-quic-hybrid-mldsa-echon": {
+  "handshakes": 4014,
+  "ech_accepted": 4014,
+  "resumed": 69,
+  "sni": {
+   "www.example.test": 4014
+  },
+  "curve": {
+   "X25519MLKEM768": 4014
+  }
+ },
+ "chain/go-tcp-classical-ecdsa-echoff": {
+  "handshakes": 4962,
+  "ech_accepted": 0,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 4962
+  },
+  "curve": {
+   "X25519": 4962
+  }
+ },
+ "chain/go-tcp-classical-ecdsa-echon": {
+  "handshakes": 4968,
+  "ech_accepted": 4968,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 4968
+  },
+  "curve": {
+   "X25519": 4968
+  }
+ },
+ "chain/go-tcp-classical-mldsa-echoff": {
+  "handshakes": 4513,
+  "ech_accepted": 0,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 4513
+  },
+  "curve": {
+   "X25519": 4513
+  }
+ },
+ "chain/go-tcp-hybrid-ecdsa-echoff": {
+  "handshakes": 4952,
+  "ech_accepted": 0,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 4952
+  },
+  "curve": {
+   "X25519MLKEM768": 4952
+  }
+ },
+ "chain/go-tcp-hybrid-mldsa-echon": {
+  "handshakes": 4494,
+  "ech_accepted": 4494,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 4494
+  },
+  "curve": {
+   "X25519MLKEM768": 4494
+  }
+ },
+ "resume/go-quic-classical-ecdsa-echoff": {
+  "handshakes": 4591,
+  "ech_accepted": 0,
+  "resumed": 2048,
+  "sni": {
+   "www.example.test": 4591
+  },
+  "curve": {
+   "X25519": 4591
+  }
+ },
+ "resume/go-quic-classical-ecdsa-echon": {
+  "handshakes": 4593,
+  "ech_accepted": 4593,
+  "resumed": 2051,
+  "sni": {
+   "www.example.test": 4593
+  },
+  "curve": {
+   "X25519": 4593
+  }
+ },
+ "resume/go-quic-classical-mldsa-echoff": {
+  "handshakes": 4303,
+  "ech_accepted": 0,
+  "resumed": 1897,
+  "sni": {
+   "www.example.test": 4303
+  },
+  "curve": {
+   "X25519": 4303
+  }
+ },
+ "resume/go-quic-hybrid-ecdsa-echoff": {
+  "handshakes": 4591,
+  "ech_accepted": 0,
+  "resumed": 2048,
+  "sni": {
+   "www.example.test": 4591
+  },
+  "curve": {
+   "X25519MLKEM768": 4591
+  }
+ },
+ "resume/go-quic-hybrid-mldsa-echon": {
+  "handshakes": 4296,
+  "ech_accepted": 4296,
+  "resumed": 1893,
+  "sni": {
+   "www.example.test": 4296
+  },
+  "curve": {
+   "X25519MLKEM768": 4296
+  }
+ },
+ "resume/go-tcp-classical-ecdsa-echoff": {
+  "handshakes": 4971,
+  "ech_accepted": 0,
+  "resumed": 1853,
+  "sni": {
+   "www.example.test": 4971
+  },
+  "curve": {
+   "X25519": 4971
+  }
+ },
+ "resume/go-tcp-classical-ecdsa-echon": {
+  "handshakes": 4967,
+  "ech_accepted": 4967,
+  "resumed": 1850,
+  "sni": {
+   "www.example.test": 4967
+  },
+  "curve": {
+   "X25519": 4967
+  }
+ },
+ "resume/go-tcp-classical-mldsa-echoff": {
+  "handshakes": 4962,
+  "ech_accepted": 0,
+  "resumed": 1851,
+  "sni": {
+   "www.example.test": 4962
+  },
+  "curve": {
+   "X25519": 4962
+  }
+ },
+ "resume/go-tcp-hybrid-ecdsa-echoff": {
+  "handshakes": 4967,
+  "ech_accepted": 0,
+  "resumed": 1853,
+  "sni": {
+   "www.example.test": 4967
+  },
+  "curve": {
+   "X25519MLKEM768": 4967
+  }
+ },
+ "resume/go-tcp-hybrid-mldsa-echon": {
+  "handshakes": 4948,
+  "ech_accepted": 4948,
+  "resumed": 1842,
+  "sni": {
+   "www.example.test": 4948
+  },
+  "curve": {
+   "X25519MLKEM768": 4948
+  }
+ },
+ "loss/go-quic-classical-ecdsa-echoff": {
+  "handshakes": 4477,
+  "ech_accepted": 0,
+  "resumed": 68,
+  "sni": {
+   "www.example.test": 4477
+  },
+  "curve": {
+   "X25519": 4477
+  }
+ },
+ "loss/go-quic-classical-ecdsa-echon": {
+  "handshakes": 4481,
+  "ech_accepted": 4481,
+  "resumed": 68,
+  "sni": {
+   "www.example.test": 4481
+  },
+  "curve": {
+   "X25519": 4481
+  }
+ },
+ "loss/go-quic-classical-mldsa-echoff": {
+  "handshakes": 3928,
+  "ech_accepted": 0,
+  "resumed": 67,
+  "sni": {
+   "www.example.test": 3928
+  },
+  "curve": {
+   "X25519": 3928
+  }
+ },
+ "loss/go-quic-hybrid-ecdsa-echoff": {
+  "handshakes": 4478,
+  "ech_accepted": 0,
+  "resumed": 69,
+  "sni": {
+   "www.example.test": 4478
+  },
+  "curve": {
+   "X25519MLKEM768": 4478
+  }
+ },
+ "loss/go-quic-hybrid-mldsa-echon": {
+  "handshakes": 3959,
+  "ech_accepted": 3959,
+  "resumed": 69,
+  "sni": {
+   "www.example.test": 3959
+  },
+  "curve": {
+   "X25519MLKEM768": 3959
+  }
+ },
+ "loss/go-tcp-classical-ecdsa-echoff": {
+  "handshakes": 4600,
+  "ech_accepted": 0,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 4600
+  },
+  "curve": {
+   "X25519": 4600
+  }
+ },
+ "loss/go-tcp-classical-ecdsa-echon": {
+  "handshakes": 4572,
+  "ech_accepted": 4572,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 4572
+  },
+  "curve": {
+   "X25519": 4572
+  }
+ },
+ "loss/go-tcp-classical-mldsa-echoff": {
+  "handshakes": 4588,
+  "ech_accepted": 0,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 4588
+  },
+  "curve": {
+   "X25519": 4588
+  }
+ },
+ "loss/go-tcp-hybrid-ecdsa-echoff": {
+  "handshakes": 4539,
+  "ech_accepted": 0,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 4539
+  },
+  "curve": {
+   "X25519MLKEM768": 4539
+  }
+ },
+ "loss/go-tcp-hybrid-mldsa-echon": {
+  "handshakes": 4498,
+  "ech_accepted": 4498,
+  "resumed": 0,
+  "sni": {
+   "www.example.test": 4498
+  },
+  "curve": {
+   "X25519MLKEM768": 4498
+  }
+ }
+}

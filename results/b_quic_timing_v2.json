@@ -1,0 +1,58 @@
+{
+ "go-quic-classical-ecdsa-echoff": {
+  "post": 85.8280658721923,
+  "postc": 42.7548885345459,
+  "diff_ms": 42.940855026245096,
+  "srv_lead_ms": 42.961955070495605,
+  "srv_first": 0.9978672106824926
+ },
+ "go-quic-classical-ecdsa-echon": {
+  "post": 85.2730274200439,
+  "postc": 42.4811840057373,
+  "diff_ms": 42.674064636230504,
+  "srv_lead_ms": 42.693495750427246,
+  "srv_first": 0.9981495188749074
+ },
+ "go-quic-classical-mldsa-echoff": {
+  "post": 41.5611267089843,
+  "postc": 41.558027267456,
+  "diff_ms": 0.0,
+  "srv_lead_ms": -0.5309581756591936,
+  "srv_first": 0.022696083606038215
+ },
+ "go-quic-classical-mldsa-echon": {
+  "post": 41.4009094238281,
+  "postc": 41.3959026336669,
+  "diff_ms": 0.0,
+  "srv_lead_ms": -0.44894218444820055,
+  "srv_first": 0.03207210984173567
+ },
+ "go-quic-hybrid-ecdsa-echoff": {
+  "post": 83.5719108581543,
+  "postc": 41.4209365844726,
+  "diff_ms": 42.1324968338013,
+  "srv_lead_ms": 42.1409606933594,
+  "srv_first": 0.9981708432412658
+ },
+ "go-quic-hybrid-ecdsa-echon": {
+  "post": 83.6439132690429,
+  "postc": 41.440010070800696,
+  "diff_ms": 42.18196868896491,
+  "srv_lead_ms": 42.191028594970696,
+  "srv_first": 0.9977022058823529
+ },
+ "go-quic-hybrid-mldsa-echoff": {
+  "post": 41.4669513702392,
+  "postc": 41.4581298828125,
+  "diff_ms": 0.0,
+  "srv_lead_ms": -0.45490264892579513,
+  "srv_first": 0.037893099233248136
+ },
+ "go-quic-hybrid-mldsa-echon": {
+  "post": 41.6500568389892,
+  "postc": 41.6419506072998,
+  "diff_ms": 0.0,
+  "srv_lead_ms": -0.5218982696532994,
+  "srv_first": 0.03773584905660377
+ }
+}

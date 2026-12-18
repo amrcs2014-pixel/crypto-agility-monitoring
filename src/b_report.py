@@ -12,8 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
 W = Path(__file__).resolve().parents[1]
-R, P, D = W / 'results', W / 'outputs', W / 'data'  # generated tables, macros and figures
-P.mkdir(exist_ok=True)
+R, P, D = W / 'results', W / 'outputs', W / 'data'
 GROUPS = ['go-tcp', 'openssl-tcp', 'go-quic']
 GNAME = {'go-tcp': 'Go / TCP', 'openssl-tcp': 'OpenSSL / TCP', 'go-quic': 'Go / QUIC'}
 COMBOS = [('classical', 'ecdsa', 'off'), ('hybrid', 'ecdsa', 'off'), ('classical', 'mldsa', 'off'),
@@ -24,7 +23,8 @@ DET = [('sup_nfs', 'lgbm', 'LightGBM'), ('sup_nfs', 'rf', 'Random forest'), ('su
 MODELS = [('lgbm', 'LightGBM'), ('rf', 'Random forest'), ('mlp', 'MLP')]
 REPAIRS = [('sup_nfs', 'none', 'No repair (baseline-trained model)'), ('recal_nfs', 'Rzero', 'R0 recalibrated threshold'),
            ('sup_post', 'Rone', 'R1 handshake-normalised features'), ('sup_post_nohs', 'Ronem', 'R1$^-$ without handshake flag'),
-           ('sup_nosplt', 'Ronebe', 'R1b no first-packet features'), ('sup_full', 'Ctrl', 'Control: own whole-flow statistics'),
+           ('sup_nosplt', 'Ronebe', 'R1b no first-packet features'), ('sup_postc', 'Ronec', 'R1c client-anchored post-handshake'),
+           ('sup_full', 'Ctrl', 'Control: own whole-flow statistics'),
            ('fewshot_1', 'Rtwoa', 'R2 few-shot 1\\,\\%'), ('fewshot_5', 'Rtwob', 'R2 few-shot 5\\,\\%'),
            ('fewshot_10', 'Rtwoc', 'R2 few-shot 10\\,\\%'), ('fewshotbal_1', 'Rtwobala', 'R2b balanced 1\\,\\%'),
            ('fewshotbal_5', 'Rtwobalb', 'R2b balanced 5\\,\\%'), ('fewshotbal_10', 'Rtwobalc', 'R2b balanced 10\\,\\%'),
@@ -162,6 +162,8 @@ def main():
     out += robust_macros()
     from b_padding_report import macros as padding_macros
     out += padding_macros()
+    from b_r3_report import macros as r3_macros
+    out += r3_macros()
     (P / 'numbers_B.tex').write_text(''.join(out), encoding='utf-8')
     tables(ev, H, rep, st)
     figs(ev, H, rep)
@@ -306,47 +308,75 @@ def tables(ev, H, rep, st):
         '& & \\multicolumn{3}{c}{Recall} & \\multicolumn{3}{c}{False-positive rate}\\\\\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}'
         'Pipeline & Stack & KX & CERT & ECH & KX & CERT & ECH & AUROC\\\\\\midrule\n' + '\n'.join(lines[:-1]) +
         '\n\\bottomrule\\end{tabular}\\end{table}\n', encoding='utf-8')
-    # repair table
+    # repair table (review r3: macro recall over attack profiles and macro FPR over benign profiles, M5a; the three fold
+    # ranges in their own columns, m4b; AUROC moved to Supplementary Table S3)
     rows = []
+    short = lambda x: '--' if x is None else ('1' if x >= 0.995 else f'{x:.2f}'[1:])
     for key, lab, name in REPAIRS:
         cs = []
         for m, _ in MODELS:
             v = rep[(lab, m)]
-            cs += [f"{f2(v['recall'])}", f"{f2(v['fpr'])}", f"{f2(v['auroc'])}"]
-        short = lambda x: '1' if x >= 0.995 else f'{x:.2f}'[1:]
-        rngs = '/'.join(f"{short(rep[(lab, m)]['rec_lo'])}--{short(rep[(lab, m)]['rec_hi'])}" for m, _ in MODELS)
-        rows.append(f"{name} & " + ' & '.join(cs) + f" & {rngs}\\\\")
+            cs += [f2(v['recall']), f2(v.get('recall_macro')), f2(v['fpr'])]
+        rng = lambda lo, hi: short(lo) if short(lo) == short(hi) else f"{short(lo)}--{short(hi)}"
+        cs += [rng(rep[(lab, m)]['rec_lo'], rep[(lab, m)]['rec_hi']) for m, _ in MODELS]
+        rows.append(f"{name} & " + ' & '.join(cs) + "\\\\")
         if lab in ('Rzero', 'Ctrl', 'Rtwoc', 'Rtwobalc', 'Rtworc'):
             rows.append('\\midrule')
     (P / 'tab_repair.tex').write_text(
-        '\\begin{table}[t]\\centering\\caption{Repairs: mean recall, FPR and AUROC over the 21 migrated cells (main fold, test '
-        'repetitions). Unless marked R0, thresholds stay at 1\\,\\% FPR on the pre-migration baseline. R0 needs only known-clean '
-        'post-migration traffic, R1 none; R2, R2b, R2r and R3 need labelled post-migration flows. Last column: range of the mean '
-        'recall over the three folds for LightGBM / random forest / MLP.}\\label{tab:b_repair}\n\\footnotesize\\setlength{\\tabcolsep}{2.5pt}'
-        '\\begin{tabular}{lrrrrrrrrrr}\\toprule & \\multicolumn{3}{c}{LightGBM} & \\multicolumn{3}{c}{Random forest} & '
-        '\\multicolumn{3}{c}{MLP} & Folds\\\\\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-10} Repair & Rec. & FPR & AUC & '
-        'Rec. & FPR & AUC & Rec. & FPR & AUC & recall\\\\\\midrule\n' + '\n'.join(rows) +
+        '\\begin{table}[t]\\centering\\caption{Repairs: mean over the 21 migrated cells (main fold, test repetitions) of the '
+        'recall, the macro recall (mean over the attack profiles) and the FPR. Unless marked R0, thresholds stay at 1\\,\\% FPR on the '
+        'pre-migration baseline. R0 needs only known-clean post-migration traffic, R1 and R1c none; R2, R2b, R2r and R3 need '
+        'labelled post-migration flows. Last three columns: range of the mean recall over the three folds. AUROC and macro FPR: '
+        'Supplementary Table S3.}\\label{tab:b_repair}\n\\footnotesize\\setlength{\\tabcolsep}{2.3pt}'
+        '\\begin{tabular}{lrrrrrrrrrccc}\\toprule & \\multicolumn{3}{c}{LightGBM} & \\multicolumn{3}{c}{Random forest} & '
+        '\\multicolumn{3}{c}{MLP} & \\multicolumn{3}{c}{Recall over folds}\\\\\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}'
+        '\\cmidrule(lr){8-10}\\cmidrule(lr){11-13} Repair & Rec. & Macro & FPR & Rec. & Macro & FPR & Rec. & Macro & FPR & '
+        'LGBM & RF & MLP\\\\\\midrule\n' + '\n'.join(rows[:-1] if rows[-1] == '\\midrule' else rows) +
         '\n\\bottomrule\\end{tabular}\\end{table}\n', encoding='utf-8')
 
 
+def best_anomaly(ev):
+    """the anomaly detector with the highest mean validation AUROC (review r3, M2a: tuned on a validation repetition)."""
+    acc = {}
+    for k, v in ev.get('anomaly_nfs', {}).items():
+        if isinstance(v, dict) and '_val_auroc' in v:
+            acc.setdefault(k.split('|')[0], []).append(v['_val_auroc'])
+    return max(acc, key=lambda m: np.mean(acc[m])) if acc else None
+
+
+def det_list(ev):
+    a = best_anomaly(ev)
+    an = {'iforest': 'Isolation Forest', 'ocsvm': 'One-class SVM', 'knn': 'kNN distance', 'ae': 'Autoencoder'}
+    out = DET[:3] + ([('anomaly_nfs', a, an[a])] if a else []) + [('bytecnn', 'bytecnn', 'Byte CNN')]
+    if 'seq' in ev:
+        out += [('seq', 'seqcnn', 'Sequence CNN'), ('seq', 'bigru', 'BiGRU')]
+    return out
+
+
 def figs(ev, H, rep):
-    fig, axs = plt.subplots(3, len(DET), figsize=(7.2, 5.0), sharey=True)
-    for k, (key, model, name) in enumerate(DET):
-        for r, (met, cmap, vmax) in enumerate((('recall', 'RdYlGn', 1), ('fpr', 'RdYlGn_r', 0.3), ('auroc', 'RdYlGn', 1))):
-            M = grid(ev, key, model, met)
-            ax = axs[r, k]
-            ax.imshow(M, cmap=cmap, vmin=0.5 if met == 'auroc' else 0, vmax=vmax, aspect='auto')
+    # review r3: recall and FPR on the same 0-1 scale, integer percentages (no label collisions), AUROC in the tables
+    dets = det_list(ev)
+    GS = {'go-tcp': 'GT', 'openssl-tcp': 'OT', 'go-quic': 'GQ'}   # caption: GT Go/TCP, OT OpenSSL/TCP, GQ Go/QUIC
+    fig, axs = plt.subplots(1, 2 * len(dets), figsize=(7.2, 2.9), sharey=True,
+                            gridspec_kw=dict(width_ratios=[1] * len(dets) + [1] * len(dets), wspace=0.08))
+    for r, (met, cmap, lab) in enumerate((('recall', 'RdYlGn', 'recall (%)'), ('fpr', 'RdYlGn_r', 'FPR (%)'))):
+        for k, (key, model, name) in enumerate(dets):
+            M = grid(ev, key, model, met).T                     # rows: configurations, columns: stack-transport groups
+            ax = axs[r * len(dets) + k]
+            ax.imshow(M, cmap=cmap, vmin=0, vmax=1, aspect='auto')
             for i in range(M.shape[0]):
                 for j in range(M.shape[1]):
                     if not np.isnan(M[i, j]):
-                        ax.text(j, i, f'{M[i, j]:.2f}'[1:] if M[i, j] < 1 else '1', ha='center', va='center', fontsize=5.5)
-            ax.set_xticks(range(len(CN))); ax.set_xticklabels(CN if r == 2 else [], rotation=90, fontsize=6)
-            ax.set_yticks(range(3)); ax.set_yticklabels([GNAME[g] for g in GROUPS], fontsize=6.5)
-            if r == 0:
-                ax.set_title(name, fontsize=7.5)
-        for r, lab in enumerate(('recall', 'FPR (scale 0-0.3)', 'AUROC (scale 0.5-1)')):
-            axs[r, 0].set_ylabel(lab, fontsize=7)
-    fig.tight_layout(); fig.savefig(P / 'b_fig_detect.pdf'); plt.close(fig)
+                        v = M[i, j]
+                        ax.text(j, i, f'{100 * v:.0f}', ha='center', va='center', fontsize=4.6,
+                                color='white' if (v < 0.25 if met == 'recall' else v > 0.75) else 'black')
+            ax.set_xticks(range(3)); ax.set_xticklabels([GS[g] for g in GROUPS], fontsize=4.6)
+            ax.tick_params(length=1.5, pad=1)
+            ax.set_yticks(range(len(CN))); ax.set_yticklabels(CN, fontsize=5.5)
+            ax.set_title(name.replace(' ', '\n', 1) if len(name) > 9 else name, fontsize=5.5)
+        axs[r * len(dets)].annotate(lab, xy=(len(dets) / 2 * 1.08, 1.17), xycoords='axes fraction', ha='center',
+                                    fontsize=7.5, fontweight='bold')
+    fig.subplots_adjust(left=0.1, right=0.995, top=0.83, bottom=0.07); fig.savefig(P / 'b_fig_detect.pdf'); plt.close(fig)
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.7))
     for ax, k, t in ((axs[0], 'ch_len', 'ClientHello bytes (TCP)'), (axs[1], 'hs_s2c_bytes', 'Server handshake bytes')):
         x = np.arange(len(COMBOS)); w = 0.27
@@ -364,18 +394,24 @@ def figs(ev, H, rep):
     axs[1].set_ylim(0, axs[1].get_ylim()[1] * 1.3)  # headroom so the legend does not cover the bars
     axs[1].legend(fontsize=6.5, frameon=False, loc='upper left', ncol=3)
     fig.tight_layout(); fig.savefig(P / 'b_fig_handshake.pdf'); plt.close(fig)
-    fig, ax = plt.subplots(figsize=(7.2, 2.7))
-    labs = [(lab, re.sub(r'\$\^\{?-\}?\$', '-', n.split(' ')[0])) for _, lab, n in REPAIRS]
-    labs = [(l, n if n != 'No' else 'none') for l, n in labs]
-    names = ['none', 'R0', 'R1', 'R1-', 'R1b', 'ctrl', 'R2 1%', 'R2 5%', 'R2 10%', 'R2b 1%', 'R2b 5%', 'R2b 10%',
-             'R2r 1%', 'R2r 5%', 'R2r 10%', 'R3']
-    x = np.arange(len(REPAIRS))
-    for m, nm, cl in (('lgbm', 'LightGBM', '#3182bd'), ('rf', 'Random forest', '#31a354'), ('mlp', 'MLP', '#e6550d')):
-        ax.plot(x, [rep[(l, m)]['recall'] for _, l, _ in REPAIRS], marker='o', ms=3, color=cl, label=f'{nm} recall')
-        ax.plot(x, [rep[(l, m)]['fpr'] for _, l, _ in REPAIRS], marker='x', ms=3, ls='--', color=cl, label=f'{nm} FPR')
-    ax.set_xticks(x); ax.set_xticklabels(names, rotation=45, ha='right', fontsize=6.5); ax.set_ylim(0, 1.02)
-    ax.legend(fontsize=6, frameon=False, ncol=3, loc='center right', bbox_to_anchor=(1.0, 0.62))
-    ax.set_ylabel('mean over migrated cells')
+    # review r3 (Fig. 5): a dot plot, one row per repair, recall and FPR side by side, no lines between categories
+    names = ['No repair', 'R0', 'R1', 'R1$^-$', 'R1b', 'R1c', 'Control', 'R2 1%', 'R2 5%', 'R2 10%', 'R2b 1%', 'R2b 5%',
+             'R2b 10%', 'R2r 1%', 'R2r 5%', 'R2r 10%', 'R3']
+    labs = [l for _, l, _ in REPAIRS]
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.6), sharey=True)
+    y = np.arange(len(labs))[::-1]
+    for ax, met, lo, hi, t in ((axs[0], 'recall', 'rec_lo', 'rec_hi', 'recall'), (axs[1], 'fpr', 'fpr_lo', 'fpr_hi', 'FPR')):
+        for d, (m, nm, cl, mk) in zip((-0.22, 0, 0.22), (('lgbm', 'LightGBM', '#3182bd', 'o'), ('rf', 'Random forest', '#31a354', 's'),
+                                                         ('mlp', 'MLP', '#e6550d', '^'))):
+            v = np.array([np.nan if rep[(l, m)][met] is None else rep[(l, m)][met] for l in labs], float)
+            a = np.array([np.nan if rep[(l, m)][lo] is None else rep[(l, m)][lo] for l in labs], float)
+            b = np.array([np.nan if rep[(l, m)][hi] is None else rep[(l, m)][hi] for l in labs], float)
+            ax.hlines(y + d, a, b, color=cl, lw=0.8, alpha=0.6)
+            ax.plot(v, y + d, mk, ms=3, color=cl, label=nm, ls='none')
+        ax.set_xlim(-0.02, 1.02); ax.set_title(f'{t}, mean over migrated cells', fontsize=7.5)
+        ax.grid(axis='x', lw=0.3, alpha=0.5)
+    axs[0].set_yticks(y); axs[0].set_yticklabels([names[i] for i in range(len(labs))], fontsize=6.5)
+    axs[1].legend(fontsize=6, frameon=False, loc='lower right')
     fig.tight_layout(); fig.savefig(P / 'b_fig_repair.pdf'); plt.close(fig)
     sh = ev.get('shift', {})
     fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.6))

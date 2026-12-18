@@ -1,0 +1,3018 @@
+{
+"cell": "go-quic-classical-ecdsa-echoff",
+"stack": "go",
+"transport": "quic",
+"kx": "classical",
+"cert": "ecdsa",
+"ech": "off",
+"reps": 20,
+"dur": 20.0,
+"cond": "resume",
+"loss": 0,
+"resume": 0.5,
+"nclients": 16,
+"grid": "v2",
+"wall": 503.87039279937744,
+"runs": [
+{
+"client": "10.0.0.11",
+"profile": "web_page",
+"rep": 0,
+"seed": 0,
+"malicious": false,
+"t_start": 1797474667.2435448,
+"t_end": 1797474688.5412219,
+"out": "requests 60 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "api_poll",
+"rep": 0,
+"seed": 1000,
+"malicious": false,
+"t_start": 1797474667.244339,
+"t_end": 1797474689.2851782,
+"out": "requests 12 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "download",
+"rep": 0,
+"seed": 2000,
+"malicious": false,
+"t_start": 1797474667.2449396,
+"t_end": 1797474689.285311,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "upload",
+"rep": 0,
+"seed": 3000,
+"malicious": false,
+"t_start": 1797474667.2455995,
+"t_end": 1797474689.2854354,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "video",
+"rep": 0,
+"seed": 4000,
+"malicious": false,
+"t_start": 1797474667.2463021,
+"t_end": 1797474689.2855284,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "many_short",
+"rep": 0,
+"seed": 5000,
+"malicious": false,
+"t_start": 1797474667.2472515,
+"t_end": 1797474689.2856188,
+"out": "requests 24 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "beacon",
+"rep": 0,
+"seed": 6000,
+"malicious": true,
+"t_start": 1797474667.2481751,
+"t_end": 1797474689.2857525,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "brute",
+"rep": 0,
+"seed": 7000,
+"malicious": true,
+"t_start": 1797474667.2493665,
+"t_end": 1797474689.2858496,
+"out": "requests 84 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "scan",
+"rep": 0,
+"seed": 8000,
+"malicious": true,
+"t_start": 1797474667.2504022,
+"t_end": 1797474689.2859416,
+"out": "requests 11 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "beacon_rand",
+"rep": 0,
+"seed": 9000,
+"malicious": true,
+"t_start": 1797474667.251469,
+"t_end": 1797474689.286027,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "brute_rand",
+"rep": 0,
+"seed": 10000,
+"malicious": true,
+"t_start": 1797474667.252571,
+"t_end": 1797474689.2861118,
+"out": "requests 87 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "beacon_mimic",
+"rep": 0,
+"seed": 11000,
+"malicious": true,
+"t_start": 1797474667.2547228,
+"t_end": 1797474691.2756112,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "telemetry",
+"rep": 0,
+"seed": 12000,
+"malicious": false,
+"t_start": 1797474667.256498,
+"t_end": 1797474694.2341595,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "login",
+"rep": 0,
+"seed": 13000,
+"malicious": false,
+"t_start": 1797474667.2577968,
+"t_end": 1797474694.2343283,
+"out": "requests 9 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "beacon_coal",
+"rep": 0,
+"seed": 14000,
+"malicious": true,
+"t_start": 1797474667.2588217,
+"t_end": 1797474694.2344477,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "web_page",
+"rep": 1,
+"seed": 1,
+"malicious": false,
+"t_start": 1797474667.264215,
+"t_end": 1797474694.2345638,
+"out": "requests 61 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "api_poll",
+"rep": 1,
+"seed": 1001,
+"malicious": false,
+"t_start": 1797474695.2357829,
+"t_end": 1797474716.989877,
+"out": "requests 9 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "download",
+"rep": 1,
+"seed": 2001,
+"malicious": false,
+"t_start": 1797474695.23653,
+"t_end": 1797474716.9901836,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "upload",
+"rep": 1,
+"seed": 3001,
+"malicious": false,
+"t_start": 1797474695.2372646,
+"t_end": 1797474716.99056,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "video",
+"rep": 1,
+"seed": 4001,
+"malicious": false,
+"t_start": 1797474695.2379975,
+"t_end": 1797474716.9907346,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "many_short",
+"rep": 1,
+"seed": 5001,
+"malicious": false,
+"t_start": 1797474695.238844,
+"t_end": 1797474716.9908984,
+"out": "requests 25 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "beacon",
+"rep": 1,
+"seed": 6001,
+"malicious": true,
+"t_start": 1797474695.2399735,
+"t_end": 1797474716.9911454,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "brute",
+"rep": 1,
+"seed": 7001,
+"malicious": true,
+"t_start": 1797474695.2408657,
+"t_end": 1797474716.9913619,
+"out": "requests 85 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "scan",
+"rep": 1,
+"seed": 8001,
+"malicious": true,
+"t_start": 1797474695.2417634,
+"t_end": 1797474716.9915733,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "beacon_rand",
+"rep": 1,
+"seed": 9001,
+"malicious": true,
+"t_start": 1797474695.2432535,
+"t_end": 1797474716.9917328,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "brute_rand",
+"rep": 1,
+"seed": 10001,
+"malicious": true,
+"t_start": 1797474695.2445152,
+"t_end": 1797474716.992002,
+"out": "requests 86 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "beacon_mimic",
+"rep": 1,
+"seed": 11001,
+"malicious": true,
+"t_start": 1797474695.2457085,
+"t_end": 1797474719.9873989,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "telemetry",
+"rep": 1,
+"seed": 12001,
+"malicious": false,
+"t_start": 1797474695.247165,
+"t_end": 1797474719.9876158,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "login",
+"rep": 1,
+"seed": 13001,
+"malicious": false,
+"t_start": 1797474695.2496243,
+"t_end": 1797474720.586629,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "beacon_coal",
+"rep": 1,
+"seed": 14001,
+"malicious": true,
+"t_start": 1797474695.2505493,
+"t_end": 1797474720.586777,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "web_page",
+"rep": 2,
+"seed": 2,
+"malicious": false,
+"t_start": 1797474695.2517,
+"t_end": 1797474720.5868995,
+"out": "requests 66 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "api_poll",
+"rep": 2,
+"seed": 1002,
+"malicious": false,
+"t_start": 1797474695.2536628,
+"t_end": 1797474720.5870602,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "download",
+"rep": 2,
+"seed": 2002,
+"malicious": false,
+"t_start": 1797474721.588341,
+"t_end": 1797474722.6604402,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "upload",
+"rep": 2,
+"seed": 3002,
+"malicious": false,
+"t_start": 1797474721.5891485,
+"t_end": 1797474722.660563,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "video",
+"rep": 2,
+"seed": 4002,
+"malicious": false,
+"t_start": 1797474721.589733,
+"t_end": 1797474743.2786734,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "many_short",
+"rep": 2,
+"seed": 5002,
+"malicious": false,
+"t_start": 1797474721.5903902,
+"t_end": 1797474743.2788045,
+"out": "requests 25 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "beacon",
+"rep": 2,
+"seed": 6002,
+"malicious": true,
+"t_start": 1797474721.5913022,
+"t_end": 1797474743.2789109,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "brute",
+"rep": 2,
+"seed": 7002,
+"malicious": true,
+"t_start": 1797474721.5923018,
+"t_end": 1797474743.2790148,
+"out": "requests 91 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "scan",
+"rep": 2,
+"seed": 8002,
+"malicious": true,
+"t_start": 1797474721.5931547,
+"t_end": 1797474743.2791164,
+"out": "requests 11 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "beacon_rand",
+"rep": 2,
+"seed": 9002,
+"malicious": true,
+"t_start": 1797474721.5942543,
+"t_end": 1797474743.279236,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "brute_rand",
+"rep": 2,
+"seed": 10002,
+"malicious": true,
+"t_start": 1797474721.5950224,
+"t_end": 1797474743.2793314,
+"out": "requests 83 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "beacon_mimic",
+"rep": 2,
+"seed": 11002,
+"malicious": true,
+"t_start": 1797474721.5960505,
+"t_end": 1797474743.2794259,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "telemetry",
+"rep": 2,
+"seed": 12002,
+"malicious": false,
+"t_start": 1797474721.5973217,
+"t_end": 1797474743.2795217,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "login",
+"rep": 2,
+"seed": 13002,
+"malicious": false,
+"t_start": 1797474721.5986254,
+"t_end": 1797474750.2744853,
+"out": "requests 12 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "beacon_coal",
+"rep": 2,
+"seed": 14002,
+"malicious": true,
+"t_start": 1797474721.5998242,
+"t_end": 1797474750.2746437,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "web_page",
+"rep": 3,
+"seed": 3,
+"malicious": false,
+"t_start": 1797474721.604462,
+"t_end": 1797474750.2747712,
+"out": "requests 61 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "api_poll",
+"rep": 3,
+"seed": 1003,
+"malicious": false,
+"t_start": 1797474721.6069524,
+"t_end": 1797474750.2749147,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "download",
+"rep": 3,
+"seed": 2003,
+"malicious": false,
+"t_start": 1797474721.6085885,
+"t_end": 1797474750.2750385,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "upload",
+"rep": 3,
+"seed": 3003,
+"malicious": false,
+"t_start": 1797474751.2764196,
+"t_end": 1797474751.9847298,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "video",
+"rep": 3,
+"seed": 4003,
+"malicious": false,
+"t_start": 1797474751.2775116,
+"t_end": 1797474772.4349766,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "many_short",
+"rep": 3,
+"seed": 5003,
+"malicious": false,
+"t_start": 1797474751.2788258,
+"t_end": 1797474772.435126,
+"out": "requests 23 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "beacon",
+"rep": 3,
+"seed": 6003,
+"malicious": true,
+"t_start": 1797474751.2797174,
+"t_end": 1797474775.5761168,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "brute",
+"rep": 3,
+"seed": 7003,
+"malicious": true,
+"t_start": 1797474751.2807643,
+"t_end": 1797474775.5763557,
+"out": "requests 84 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "scan",
+"rep": 3,
+"seed": 8003,
+"malicious": true,
+"t_start": 1797474751.2818384,
+"t_end": 1797474775.5764678,
+"out": "requests 14 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "beacon_rand",
+"rep": 3,
+"seed": 9003,
+"malicious": true,
+"t_start": 1797474751.282893,
+"t_end": 1797474775.5765653,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "brute_rand",
+"rep": 3,
+"seed": 10003,
+"malicious": true,
+"t_start": 1797474751.2840436,
+"t_end": 1797474775.5766604,
+"out": "requests 94 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "beacon_mimic",
+"rep": 3,
+"seed": 11003,
+"malicious": true,
+"t_start": 1797474751.2851956,
+"t_end": 1797474775.5767522,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "telemetry",
+"rep": 3,
+"seed": 12003,
+"malicious": false,
+"t_start": 1797474751.2866247,
+"t_end": 1797474775.576846,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "login",
+"rep": 3,
+"seed": 13003,
+"malicious": false,
+"t_start": 1797474751.2877991,
+"t_end": 1797474775.576938,
+"out": "requests 7 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "beacon_coal",
+"rep": 3,
+"seed": 14003,
+"malicious": true,
+"t_start": 1797474751.2888877,
+"t_end": 1797474776.453278,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "web_page",
+"rep": 4,
+"seed": 4,
+"malicious": false,
+"t_start": 1797474751.290075,
+"t_end": 1797474776.4534495,
+"out": "requests 70 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "api_poll",
+"rep": 4,
+"seed": 1004,
+"malicious": false,
+"t_start": 1797474751.2920394,
+"t_end": 1797474776.4535773,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "download",
+"rep": 4,
+"seed": 2004,
+"malicious": false,
+"t_start": 1797474751.2942233,
+"t_end": 1797474776.453696,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "upload",
+"rep": 4,
+"seed": 3004,
+"malicious": false,
+"t_start": 1797474751.3005383,
+"t_end": 1797474776.4538143,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "video",
+"rep": 4,
+"seed": 4004,
+"malicious": false,
+"t_start": 1797474777.4551067,
+"t_end": 1797474798.8430212,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "many_short",
+"rep": 4,
+"seed": 5004,
+"malicious": false,
+"t_start": 1797474777.4564152,
+"t_end": 1797474798.8431704,
+"out": "requests 28 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "beacon",
+"rep": 4,
+"seed": 6004,
+"malicious": true,
+"t_start": 1797474777.457201,
+"t_end": 1797474801.458254,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "brute",
+"rep": 4,
+"seed": 7004,
+"malicious": true,
+"t_start": 1797474777.4580648,
+"t_end": 1797474801.4583702,
+"out": "requests 80 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "scan",
+"rep": 4,
+"seed": 8004,
+"malicious": true,
+"t_start": 1797474777.458972,
+"t_end": 1797474801.4584641,
+"out": "requests 18 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "beacon_rand",
+"rep": 4,
+"seed": 9004,
+"malicious": true,
+"t_start": 1797474777.4600415,
+"t_end": 1797474801.4585557,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "brute_rand",
+"rep": 4,
+"seed": 10004,
+"malicious": true,
+"t_start": 1797474777.4611866,
+"t_end": 1797474801.4586468,
+"out": "requests 85 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "beacon_mimic",
+"rep": 4,
+"seed": 11004,
+"malicious": true,
+"t_start": 1797474777.4623876,
+"t_end": 1797474801.458735,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "telemetry",
+"rep": 4,
+"seed": 12004,
+"malicious": false,
+"t_start": 1797474777.4636924,
+"t_end": 1797474801.4588263,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "login",
+"rep": 4,
+"seed": 13004,
+"malicious": false,
+"t_start": 1797474777.4649377,
+"t_end": 1797474803.9140863,
+"out": "requests 6 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "beacon_coal",
+"rep": 4,
+"seed": 14004,
+"malicious": true,
+"t_start": 1797474777.466702,
+"t_end": 1797474803.9142113,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "web_page",
+"rep": 5,
+"seed": 5,
+"malicious": false,
+"t_start": 1797474777.4679334,
+"t_end": 1797474803.9143147,
+"out": "requests 67 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "api_poll",
+"rep": 5,
+"seed": 1005,
+"malicious": false,
+"t_start": 1797474777.4704154,
+"t_end": 1797474803.9144115,
+"out": "requests 12 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "download",
+"rep": 5,
+"seed": 2005,
+"malicious": false,
+"t_start": 1797474777.4742904,
+"t_end": 1797474803.9145093,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "upload",
+"rep": 5,
+"seed": 3005,
+"malicious": false,
+"t_start": 1797474777.4797766,
+"t_end": 1797474803.9146051,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "video",
+"rep": 5,
+"seed": 4005,
+"malicious": false,
+"t_start": 1797474777.4813945,
+"t_end": 1797474803.9147024,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "many_short",
+"rep": 5,
+"seed": 5005,
+"malicious": false,
+"t_start": 1797474804.9159138,
+"t_end": 1797474825.489752,
+"out": "requests 26 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "beacon",
+"rep": 5,
+"seed": 6005,
+"malicious": true,
+"t_start": 1797474804.916746,
+"t_end": 1797474829.253244,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "brute",
+"rep": 5,
+"seed": 7005,
+"malicious": true,
+"t_start": 1797474804.9173386,
+"t_end": 1797474829.2533944,
+"out": "requests 88 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "scan",
+"rep": 5,
+"seed": 8005,
+"malicious": true,
+"t_start": 1797474804.9182918,
+"t_end": 1797474829.2535138,
+"out": "requests 16 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "beacon_rand",
+"rep": 5,
+"seed": 9005,
+"malicious": true,
+"t_start": 1797474804.9189553,
+"t_end": 1797474829.2536273,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "brute_rand",
+"rep": 5,
+"seed": 10005,
+"malicious": true,
+"t_start": 1797474804.919743,
+"t_end": 1797474829.25374,
+"out": "requests 87 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "beacon_mimic",
+"rep": 5,
+"seed": 11005,
+"malicious": true,
+"t_start": 1797474804.9208739,
+"t_end": 1797474829.2538502,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "telemetry",
+"rep": 5,
+"seed": 12005,
+"malicious": false,
+"t_start": 1797474804.921844,
+"t_end": 1797474830.3802273,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "login",
+"rep": 5,
+"seed": 13005,
+"malicious": false,
+"t_start": 1797474804.9227057,
+"t_end": 1797474830.380415,
+"out": "requests 6 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "beacon_coal",
+"rep": 5,
+"seed": 14005,
+"malicious": true,
+"t_start": 1797474804.9239328,
+"t_end": 1797474830.3805492,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "web_page",
+"rep": 6,
+"seed": 6,
+"malicious": false,
+"t_start": 1797474804.9250572,
+"t_end": 1797474830.3807774,
+"out": "requests 77 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "api_poll",
+"rep": 6,
+"seed": 1006,
+"malicious": false,
+"t_start": 1797474804.926131,
+"t_end": 1797474830.380896,
+"out": "requests 11 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "download",
+"rep": 6,
+"seed": 2006,
+"malicious": false,
+"t_start": 1797474804.9270155,
+"t_end": 1797474830.3809988,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "upload",
+"rep": 6,
+"seed": 3006,
+"malicious": false,
+"t_start": 1797474804.9280756,
+"t_end": 1797474830.3811018,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "video",
+"rep": 6,
+"seed": 4006,
+"malicious": false,
+"t_start": 1797474804.933128,
+"t_end": 1797474830.3812017,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "many_short",
+"rep": 6,
+"seed": 5006,
+"malicious": false,
+"t_start": 1797474804.937435,
+"t_end": 1797474830.3815558,
+"out": "requests 27 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "beacon",
+"rep": 6,
+"seed": 6006,
+"malicious": true,
+"t_start": 1797474831.3827603,
+"t_end": 1797474853.3585658,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "brute",
+"rep": 6,
+"seed": 7006,
+"malicious": true,
+"t_start": 1797474831.383549,
+"t_end": 1797474853.358682,
+"out": "requests 86 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "scan",
+"rep": 6,
+"seed": 8006,
+"malicious": true,
+"t_start": 1797474831.3841212,
+"t_end": 1797474853.3757846,
+"out": "requests 14 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "beacon_rand",
+"rep": 6,
+"seed": 9006,
+"malicious": true,
+"t_start": 1797474831.384878,
+"t_end": 1797474853.3758948,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "brute_rand",
+"rep": 6,
+"seed": 10006,
+"malicious": true,
+"t_start": 1797474831.3857324,
+"t_end": 1797474853.3760066,
+"out": "requests 86 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "beacon_mimic",
+"rep": 6,
+"seed": 11006,
+"malicious": true,
+"t_start": 1797474831.3865747,
+"t_end": 1797474854.3309574,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "telemetry",
+"rep": 6,
+"seed": 12006,
+"malicious": false,
+"t_start": 1797474831.387409,
+"t_end": 1797474854.3310695,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "login",
+"rep": 6,
+"seed": 13006,
+"malicious": false,
+"t_start": 1797474831.3881702,
+"t_end": 1797474854.3311617,
+"out": "requests 12 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "beacon_coal",
+"rep": 6,
+"seed": 14006,
+"malicious": true,
+"t_start": 1797474831.389447,
+"t_end": 1797474854.3312523,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "web_page",
+"rep": 7,
+"seed": 7,
+"malicious": false,
+"t_start": 1797474831.390635,
+"t_end": 1797474854.3313677,
+"out": "requests 68 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "api_poll",
+"rep": 7,
+"seed": 1007,
+"malicious": false,
+"t_start": 1797474831.3918915,
+"t_end": 1797474854.3314667,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "download",
+"rep": 7,
+"seed": 2007,
+"malicious": false,
+"t_start": 1797474831.393483,
+"t_end": 1797474854.3315566,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "upload",
+"rep": 7,
+"seed": 3007,
+"malicious": false,
+"t_start": 1797474831.3956356,
+"t_end": 1797474854.3316462,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "video",
+"rep": 7,
+"seed": 4007,
+"malicious": false,
+"t_start": 1797474831.3966126,
+"t_end": 1797474854.3317327,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "many_short",
+"rep": 7,
+"seed": 5007,
+"malicious": false,
+"t_start": 1797474831.4010255,
+"t_end": 1797474854.3318198,
+"out": "requests 21 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "beacon",
+"rep": 7,
+"seed": 6007,
+"malicious": true,
+"t_start": 1797474831.4023619,
+"t_end": 1797474856.1611092,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "brute",
+"rep": 7,
+"seed": 7007,
+"malicious": true,
+"t_start": 1797474857.1622763,
+"t_end": 1797474877.300772,
+"out": "requests 87 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "scan",
+"rep": 7,
+"seed": 8007,
+"malicious": true,
+"t_start": 1797474857.1630201,
+"t_end": 1797474878.1205924,
+"out": "requests 19 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "beacon_rand",
+"rep": 7,
+"seed": 9007,
+"malicious": true,
+"t_start": 1797474857.163598,
+"t_end": 1797474878.7753122,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "brute_rand",
+"rep": 7,
+"seed": 10007,
+"malicious": true,
+"t_start": 1797474857.1642935,
+"t_end": 1797474878.7754529,
+"out": "requests 82 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "beacon_mimic",
+"rep": 7,
+"seed": 11007,
+"malicious": true,
+"t_start": 1797474857.1652272,
+"t_end": 1797474878.7755654,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "telemetry",
+"rep": 7,
+"seed": 12007,
+"malicious": false,
+"t_start": 1797474857.165898,
+"t_end": 1797474878.7756763,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "login",
+"rep": 7,
+"seed": 13007,
+"malicious": false,
+"t_start": 1797474857.1667,
+"t_end": 1797474878.7757845,
+"out": "requests 13 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "beacon_coal",
+"rep": 7,
+"seed": 14007,
+"malicious": true,
+"t_start": 1797474857.167556,
+"t_end": 1797474880.816373,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "web_page",
+"rep": 8,
+"seed": 8,
+"malicious": false,
+"t_start": 1797474857.1685727,
+"t_end": 1797474880.8165114,
+"out": "requests 69 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "api_poll",
+"rep": 8,
+"seed": 1008,
+"malicious": false,
+"t_start": 1797474857.1698864,
+"t_end": 1797474880.8166213,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "download",
+"rep": 8,
+"seed": 2008,
+"malicious": false,
+"t_start": 1797474857.1710296,
+"t_end": 1797474880.8167243,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "upload",
+"rep": 8,
+"seed": 3008,
+"malicious": false,
+"t_start": 1797474857.172331,
+"t_end": 1797474880.8168263,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "video",
+"rep": 8,
+"seed": 4008,
+"malicious": false,
+"t_start": 1797474857.1785777,
+"t_end": 1797474880.8169377,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "many_short",
+"rep": 8,
+"seed": 5008,
+"malicious": false,
+"t_start": 1797474857.1809907,
+"t_end": 1797474880.81703,
+"out": "requests 22 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "beacon",
+"rep": 8,
+"seed": 6008,
+"malicious": true,
+"t_start": 1797474857.182447,
+"t_end": 1797474880.817125,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "brute",
+"rep": 8,
+"seed": 7008,
+"malicious": true,
+"t_start": 1797474857.1843,
+"t_end": 1797474880.8172233,
+"out": "requests 83 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "scan",
+"rep": 8,
+"seed": 8008,
+"malicious": true,
+"t_start": 1797474881.8184388,
+"t_end": 1797474903.1447518,
+"out": "requests 11 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "beacon_rand",
+"rep": 8,
+"seed": 9008,
+"malicious": true,
+"t_start": 1797474881.8194346,
+"t_end": 1797474903.1449122,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "brute_rand",
+"rep": 8,
+"seed": 10008,
+"malicious": true,
+"t_start": 1797474881.820383,
+"t_end": 1797474903.1450248,
+"out": "requests 87 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "beacon_mimic",
+"rep": 8,
+"seed": 11008,
+"malicious": true,
+"t_start": 1797474881.8211942,
+"t_end": 1797474903.679101,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "telemetry",
+"rep": 8,
+"seed": 12008,
+"malicious": false,
+"t_start": 1797474881.822029,
+"t_end": 1797474907.163068,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "login",
+"rep": 8,
+"seed": 13008,
+"malicious": false,
+"t_start": 1797474881.8230574,
+"t_end": 1797474907.1631842,
+"out": "requests 9 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "beacon_coal",
+"rep": 8,
+"seed": 14008,
+"malicious": true,
+"t_start": 1797474881.82416,
+"t_end": 1797474907.163275,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "web_page",
+"rep": 9,
+"seed": 9,
+"malicious": false,
+"t_start": 1797474881.8253973,
+"t_end": 1797474907.1633615,
+"out": "requests 63 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "api_poll",
+"rep": 9,
+"seed": 1009,
+"malicious": false,
+"t_start": 1797474881.826697,
+"t_end": 1797474907.1635132,
+"out": "requests 12 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "download",
+"rep": 9,
+"seed": 2009,
+"malicious": false,
+"t_start": 1797474881.828119,
+"t_end": 1797474907.163614,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "upload",
+"rep": 9,
+"seed": 3009,
+"malicious": false,
+"t_start": 1797474881.8298185,
+"t_end": 1797474907.1636982,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "video",
+"rep": 9,
+"seed": 4009,
+"malicious": false,
+"t_start": 1797474881.8313558,
+"t_end": 1797474907.1637793,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "many_short",
+"rep": 9,
+"seed": 5009,
+"malicious": false,
+"t_start": 1797474881.8330307,
+"t_end": 1797474907.1638682,
+"out": "requests 25 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "beacon",
+"rep": 9,
+"seed": 6009,
+"malicious": true,
+"t_start": 1797474881.83429,
+"t_end": 1797474907.164134,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "brute",
+"rep": 9,
+"seed": 7009,
+"malicious": true,
+"t_start": 1797474881.835332,
+"t_end": 1797474907.1643548,
+"out": "requests 85 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "scan",
+"rep": 9,
+"seed": 8009,
+"malicious": true,
+"t_start": 1797474881.840527,
+"t_end": 1797474907.164452,
+"out": "requests 13 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "beacon_rand",
+"rep": 9,
+"seed": 9009,
+"malicious": true,
+"t_start": 1797474908.1656203,
+"t_end": 1797474928.344428,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "brute_rand",
+"rep": 9,
+"seed": 10009,
+"malicious": true,
+"t_start": 1797474908.1664884,
+"t_end": 1797474928.3445842,
+"out": "requests 89 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "beacon_mimic",
+"rep": 9,
+"seed": 11009,
+"malicious": true,
+"t_start": 1797474908.1674337,
+"t_end": 1797474928.859409,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "telemetry",
+"rep": 9,
+"seed": 12009,
+"malicious": false,
+"t_start": 1797474908.168151,
+"t_end": 1797474934.597567,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "login",
+"rep": 9,
+"seed": 13009,
+"malicious": false,
+"t_start": 1797474908.168934,
+"t_end": 1797474934.5977006,
+"out": "requests 7 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "beacon_coal",
+"rep": 9,
+"seed": 14009,
+"malicious": true,
+"t_start": 1797474908.1699288,
+"t_end": 1797474934.5978138,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "web_page",
+"rep": 10,
+"seed": 10,
+"malicious": false,
+"t_start": 1797474908.1708496,
+"t_end": 1797474934.5979276,
+"out": "requests 67 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "api_poll",
+"rep": 10,
+"seed": 1010,
+"malicious": false,
+"t_start": 1797474908.1717117,
+"t_end": 1797474934.5980399,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "download",
+"rep": 10,
+"seed": 2010,
+"malicious": false,
+"t_start": 1797474908.17284,
+"t_end": 1797474934.5981429,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "upload",
+"rep": 10,
+"seed": 3010,
+"malicious": false,
+"t_start": 1797474908.1741714,
+"t_end": 1797474934.598251,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "video",
+"rep": 10,
+"seed": 4010,
+"malicious": false,
+"t_start": 1797474908.175379,
+"t_end": 1797474934.5983574,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "many_short",
+"rep": 10,
+"seed": 5010,
+"malicious": false,
+"t_start": 1797474908.1766136,
+"t_end": 1797474934.5984664,
+"out": "requests 25 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "beacon",
+"rep": 10,
+"seed": 6010,
+"malicious": true,
+"t_start": 1797474908.1775734,
+"t_end": 1797474934.5985715,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "brute",
+"rep": 10,
+"seed": 7010,
+"malicious": true,
+"t_start": 1797474908.184882,
+"t_end": 1797474934.59868,
+"out": "requests 84 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "scan",
+"rep": 10,
+"seed": 8010,
+"malicious": true,
+"t_start": 1797474908.187781,
+"t_end": 1797474934.598794,
+"out": "requests 17 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "beacon_rand",
+"rep": 10,
+"seed": 9010,
+"malicious": true,
+"t_start": 1797474908.1891372,
+"t_end": 1797474934.598892,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "brute_rand",
+"rep": 10,
+"seed": 10010,
+"malicious": true,
+"t_start": 1797474935.6001186,
+"t_end": 1797474955.7871914,
+"out": "requests 85 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "beacon_mimic",
+"rep": 10,
+"seed": 11010,
+"malicious": true,
+"t_start": 1797474935.601039,
+"t_end": 1797474956.387572,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "telemetry",
+"rep": 10,
+"seed": 12010,
+"malicious": false,
+"t_start": 1797474935.601761,
+"t_end": 1797474957.227586,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "login",
+"rep": 10,
+"seed": 13010,
+"malicious": false,
+"t_start": 1797474935.6025076,
+"t_end": 1797474957.2277524,
+"out": "requests 11 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "beacon_coal",
+"rep": 10,
+"seed": 14010,
+"malicious": true,
+"t_start": 1797474935.6032302,
+"t_end": 1797474957.227916,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "web_page",
+"rep": 11,
+"seed": 11,
+"malicious": false,
+"t_start": 1797474935.604084,
+"t_end": 1797474960.0243058,
+"out": "requests 67 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "api_poll",
+"rep": 11,
+"seed": 1011,
+"malicious": false,
+"t_start": 1797474935.6050413,
+"t_end": 1797474960.024668,
+"out": "requests 9 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "download",
+"rep": 11,
+"seed": 2011,
+"malicious": false,
+"t_start": 1797474935.6058538,
+"t_end": 1797474960.024909,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "upload",
+"rep": 11,
+"seed": 3011,
+"malicious": false,
+"t_start": 1797474935.6069,
+"t_end": 1797474960.025231,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "video",
+"rep": 11,
+"seed": 4011,
+"malicious": false,
+"t_start": 1797474935.6080275,
+"t_end": 1797474960.025477,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "many_short",
+"rep": 11,
+"seed": 5011,
+"malicious": false,
+"t_start": 1797474935.6092253,
+"t_end": 1797474960.0258243,
+"out": "requests 24 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "beacon",
+"rep": 11,
+"seed": 6011,
+"malicious": true,
+"t_start": 1797474935.6110861,
+"t_end": 1797474960.0259705,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "brute",
+"rep": 11,
+"seed": 7011,
+"malicious": true,
+"t_start": 1797474935.6182847,
+"t_end": 1797474960.0264277,
+"out": "requests 86 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "scan",
+"rep": 11,
+"seed": 8011,
+"malicious": true,
+"t_start": 1797474935.6203156,
+"t_end": 1797474960.026694,
+"out": "requests 11 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "beacon_rand",
+"rep": 11,
+"seed": 9011,
+"malicious": true,
+"t_start": 1797474935.6250558,
+"t_end": 1797474960.026957,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "brute_rand",
+"rep": 11,
+"seed": 10011,
+"malicious": true,
+"t_start": 1797474935.6269922,
+"t_end": 1797474960.027342,
+"out": "requests 85 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "beacon_mimic",
+"rep": 11,
+"seed": 11011,
+"malicious": true,
+"t_start": 1797474961.0285916,
+"t_end": 1797474982.0640922,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "telemetry",
+"rep": 11,
+"seed": 12011,
+"malicious": false,
+"t_start": 1797474961.0299006,
+"t_end": 1797474983.1520076,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "login",
+"rep": 11,
+"seed": 13011,
+"malicious": false,
+"t_start": 1797474961.030617,
+"t_end": 1797474983.1521358,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "beacon_coal",
+"rep": 11,
+"seed": 14011,
+"malicious": true,
+"t_start": 1797474961.0317025,
+"t_end": 1797474983.1523235,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "web_page",
+"rep": 12,
+"seed": 12,
+"malicious": false,
+"t_start": 1797474961.0328298,
+"t_end": 1797474985.260763,
+"out": "requests 77 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "api_poll",
+"rep": 12,
+"seed": 1012,
+"malicious": false,
+"t_start": 1797474961.0340073,
+"t_end": 1797474985.2608895,
+"out": "requests 11 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "download",
+"rep": 12,
+"seed": 2012,
+"malicious": false,
+"t_start": 1797474961.0352771,
+"t_end": 1797474985.26099,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "upload",
+"rep": 12,
+"seed": 3012,
+"malicious": false,
+"t_start": 1797474961.0364883,
+"t_end": 1797474985.2610898,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "video",
+"rep": 12,
+"seed": 4012,
+"malicious": false,
+"t_start": 1797474961.0376854,
+"t_end": 1797474985.2611876,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "many_short",
+"rep": 12,
+"seed": 5012,
+"malicious": false,
+"t_start": 1797474961.0389144,
+"t_end": 1797474985.26128,
+"out": "requests 24 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "beacon",
+"rep": 12,
+"seed": 6012,
+"malicious": true,
+"t_start": 1797474961.0400183,
+"t_end": 1797474985.2613747,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "brute",
+"rep": 12,
+"seed": 7012,
+"malicious": true,
+"t_start": 1797474961.041484,
+"t_end": 1797474985.2614694,
+"out": "requests 87 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "scan",
+"rep": 12,
+"seed": 8012,
+"malicious": true,
+"t_start": 1797474961.0445602,
+"t_end": 1797474985.261577,
+"out": "requests 12 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "beacon_rand",
+"rep": 12,
+"seed": 9012,
+"malicious": true,
+"t_start": 1797474961.0467653,
+"t_end": 1797474985.7625527,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "brute_rand",
+"rep": 12,
+"seed": 10012,
+"malicious": true,
+"t_start": 1797474961.0487077,
+"t_end": 1797474985.762753,
+"out": "requests 87 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "beacon_mimic",
+"rep": 12,
+"seed": 11012,
+"malicious": true,
+"t_start": 1797474961.050965,
+"t_end": 1797474985.7628715,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "telemetry",
+"rep": 12,
+"seed": 12012,
+"malicious": false,
+"t_start": 1797474986.7643573,
+"t_end": 1797475008.0574799,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "login",
+"rep": 12,
+"seed": 13012,
+"malicious": false,
+"t_start": 1797474986.7656753,
+"t_end": 1797475011.2911303,
+"out": "requests 9 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "beacon_coal",
+"rep": 12,
+"seed": 14012,
+"malicious": true,
+"t_start": 1797474986.7667253,
+"t_end": 1797475011.2912517,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "web_page",
+"rep": 13,
+"seed": 13,
+"malicious": false,
+"t_start": 1797474986.7678409,
+"t_end": 1797475011.2914295,
+"out": "requests 58 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "api_poll",
+"rep": 13,
+"seed": 1013,
+"malicious": false,
+"t_start": 1797474986.7690935,
+"t_end": 1797475011.2915695,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "download",
+"rep": 13,
+"seed": 2013,
+"malicious": false,
+"t_start": 1797474986.7706409,
+"t_end": 1797475011.2916653,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "upload",
+"rep": 13,
+"seed": 3013,
+"malicious": false,
+"t_start": 1797474986.771885,
+"t_end": 1797475011.2917523,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "video",
+"rep": 13,
+"seed": 4013,
+"malicious": false,
+"t_start": 1797474986.7730358,
+"t_end": 1797475011.2918377,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "many_short",
+"rep": 13,
+"seed": 5013,
+"malicious": false,
+"t_start": 1797474986.774052,
+"t_end": 1797475011.2919984,
+"out": "requests 24 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "beacon",
+"rep": 13,
+"seed": 6013,
+"malicious": true,
+"t_start": 1797474986.7752752,
+"t_end": 1797475011.2920983,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "brute",
+"rep": 13,
+"seed": 7013,
+"malicious": true,
+"t_start": 1797474986.776557,
+"t_end": 1797475011.2921839,
+"out": "requests 85 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "scan",
+"rep": 13,
+"seed": 8013,
+"malicious": true,
+"t_start": 1797474986.7778516,
+"t_end": 1797475011.2923598,
+"out": "requests 11 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "beacon_rand",
+"rep": 13,
+"seed": 9013,
+"malicious": true,
+"t_start": 1797474986.7801533,
+"t_end": 1797475011.2925365,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "brute_rand",
+"rep": 13,
+"seed": 10013,
+"malicious": true,
+"t_start": 1797474986.7828674,
+"t_end": 1797475011.2926266,
+"out": "requests 83 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "beacon_mimic",
+"rep": 13,
+"seed": 11013,
+"malicious": true,
+"t_start": 1797474986.786093,
+"t_end": 1797475011.292773,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "telemetry",
+"rep": 13,
+"seed": 12013,
+"malicious": false,
+"t_start": 1797474986.790734,
+"t_end": 1797475011.2928581,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "login",
+"rep": 13,
+"seed": 13013,
+"malicious": false,
+"t_start": 1797475012.2940836,
+"t_end": 1797475032.8506453,
+"out": "requests 9 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "beacon_coal",
+"rep": 13,
+"seed": 14013,
+"malicious": true,
+"t_start": 1797475012.2952447,
+"t_end": 1797475032.8509014,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "web_page",
+"rep": 14,
+"seed": 14,
+"malicious": false,
+"t_start": 1797475012.2961822,
+"t_end": 1797475035.8896725,
+"out": "requests 72 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "api_poll",
+"rep": 14,
+"seed": 1014,
+"malicious": false,
+"t_start": 1797475012.2970495,
+"t_end": 1797475035.8898044,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "download",
+"rep": 14,
+"seed": 2014,
+"malicious": false,
+"t_start": 1797475012.2980638,
+"t_end": 1797475035.8899086,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "upload",
+"rep": 14,
+"seed": 3014,
+"malicious": false,
+"t_start": 1797475012.2991388,
+"t_end": 1797475035.8900094,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "video",
+"rep": 14,
+"seed": 4014,
+"malicious": false,
+"t_start": 1797475012.3002167,
+"t_end": 1797475035.8901093,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "many_short",
+"rep": 14,
+"seed": 5014,
+"malicious": false,
+"t_start": 1797475012.3013854,
+"t_end": 1797475035.8902104,
+"out": "requests 25 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "beacon",
+"rep": 14,
+"seed": 6014,
+"malicious": true,
+"t_start": 1797475012.3024843,
+"t_end": 1797475035.8903117,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "brute",
+"rep": 14,
+"seed": 7014,
+"malicious": true,
+"t_start": 1797475012.3036585,
+"t_end": 1797475035.8904135,
+"out": "requests 84 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "scan",
+"rep": 14,
+"seed": 8014,
+"malicious": true,
+"t_start": 1797475012.3053865,
+"t_end": 1797475035.890525,
+"out": "requests 14 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "beacon_rand",
+"rep": 14,
+"seed": 9014,
+"malicious": true,
+"t_start": 1797475012.311862,
+"t_end": 1797475035.8906171,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "brute_rand",
+"rep": 14,
+"seed": 10014,
+"malicious": true,
+"t_start": 1797475012.3143983,
+"t_end": 1797475035.8907816,
+"out": "requests 89 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "beacon_mimic",
+"rep": 14,
+"seed": 11014,
+"malicious": true,
+"t_start": 1797475012.3183916,
+"t_end": 1797475037.3236675,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "telemetry",
+"rep": 14,
+"seed": 12014,
+"malicious": false,
+"t_start": 1797475012.3248348,
+"t_end": 1797475037.4422324,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "login",
+"rep": 14,
+"seed": 13014,
+"malicious": false,
+"t_start": 1797475012.326294,
+"t_end": 1797475037.442451,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "beacon_coal",
+"rep": 14,
+"seed": 14014,
+"malicious": true,
+"t_start": 1797475038.443691,
+"t_end": 1797475062.4719627,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "web_page",
+"rep": 15,
+"seed": 15,
+"malicious": false,
+"t_start": 1797475038.4445224,
+"t_end": 1797475062.472105,
+"out": "requests 77 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "api_poll",
+"rep": 15,
+"seed": 1015,
+"malicious": false,
+"t_start": 1797475038.4451609,
+"t_end": 1797475062.4722059,
+"out": "requests 12 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "download",
+"rep": 15,
+"seed": 2015,
+"malicious": false,
+"t_start": 1797475038.445962,
+"t_end": 1797475062.4724233,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "upload",
+"rep": 15,
+"seed": 3015,
+"malicious": false,
+"t_start": 1797475038.446822,
+"t_end": 1797475062.4725218,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "video",
+"rep": 15,
+"seed": 4015,
+"malicious": false,
+"t_start": 1797475038.447555,
+"t_end": 1797475062.4726074,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "many_short",
+"rep": 15,
+"seed": 5015,
+"malicious": false,
+"t_start": 1797475038.4486656,
+"t_end": 1797475062.4726877,
+"out": "requests 26 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "beacon",
+"rep": 15,
+"seed": 6015,
+"malicious": true,
+"t_start": 1797475038.4495301,
+"t_end": 1797475062.4727693,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "brute",
+"rep": 15,
+"seed": 7015,
+"malicious": true,
+"t_start": 1797475038.450254,
+"t_end": 1797475062.4728515,
+"out": "requests 86 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "scan",
+"rep": 15,
+"seed": 8015,
+"malicious": true,
+"t_start": 1797475038.452373,
+"t_end": 1797475062.472936,
+"out": "requests 11 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "beacon_rand",
+"rep": 15,
+"seed": 9015,
+"malicious": true,
+"t_start": 1797475038.453762,
+"t_end": 1797475062.4730177,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "brute_rand",
+"rep": 15,
+"seed": 10015,
+"malicious": true,
+"t_start": 1797475038.4552207,
+"t_end": 1797475062.4731047,
+"out": "requests 82 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "beacon_mimic",
+"rep": 15,
+"seed": 11015,
+"malicious": true,
+"t_start": 1797475038.4575043,
+"t_end": 1797475062.6665993,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "telemetry",
+"rep": 15,
+"seed": 12015,
+"malicious": false,
+"t_start": 1797475038.459695,
+"t_end": 1797475064.497227,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "login",
+"rep": 15,
+"seed": 13015,
+"malicious": false,
+"t_start": 1797475038.460969,
+"t_end": 1797475064.4973779,
+"out": "requests 12 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "beacon_coal",
+"rep": 15,
+"seed": 14015,
+"malicious": true,
+"t_start": 1797475038.4626977,
+"t_end": 1797475064.4975035,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "web_page",
+"rep": 16,
+"seed": 16,
+"malicious": false,
+"t_start": 1797475065.4986842,
+"t_end": 1797475087.0233393,
+"out": "requests 61 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "api_poll",
+"rep": 16,
+"seed": 1016,
+"malicious": false,
+"t_start": 1797475065.499309,
+"t_end": 1797475087.586056,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "download",
+"rep": 16,
+"seed": 2016,
+"malicious": false,
+"t_start": 1797475065.500078,
+"t_end": 1797475087.5861633,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "upload",
+"rep": 16,
+"seed": 3016,
+"malicious": false,
+"t_start": 1797475065.5013392,
+"t_end": 1797475087.5862513,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "video",
+"rep": 16,
+"seed": 4016,
+"malicious": false,
+"t_start": 1797475065.5021143,
+"t_end": 1797475087.586351,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "many_short",
+"rep": 16,
+"seed": 5016,
+"malicious": false,
+"t_start": 1797475065.502953,
+"t_end": 1797475087.5864432,
+"out": "requests 25 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "beacon",
+"rep": 16,
+"seed": 6016,
+"malicious": true,
+"t_start": 1797475065.5038574,
+"t_end": 1797475088.9815335,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "brute",
+"rep": 16,
+"seed": 7016,
+"malicious": true,
+"t_start": 1797475065.5048492,
+"t_end": 1797475088.981685,
+"out": "requests 88 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "scan",
+"rep": 16,
+"seed": 8016,
+"malicious": true,
+"t_start": 1797475065.5060055,
+"t_end": 1797475088.9817984,
+"out": "requests 17 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "beacon_rand",
+"rep": 16,
+"seed": 9016,
+"malicious": true,
+"t_start": 1797475065.507201,
+"t_end": 1797475088.9819453,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "brute_rand",
+"rep": 16,
+"seed": 10016,
+"malicious": true,
+"t_start": 1797475065.5083554,
+"t_end": 1797475088.9820578,
+"out": "requests 85 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "beacon_mimic",
+"rep": 16,
+"seed": 11016,
+"malicious": true,
+"t_start": 1797475065.5096302,
+"t_end": 1797475088.9821692,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "telemetry",
+"rep": 16,
+"seed": 12016,
+"malicious": false,
+"t_start": 1797475065.5112052,
+"t_end": 1797475091.4063094,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "login",
+"rep": 16,
+"seed": 13016,
+"malicious": false,
+"t_start": 1797475065.512413,
+"t_end": 1797475091.406459,
+"out": "requests 7 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "beacon_coal",
+"rep": 16,
+"seed": 14016,
+"malicious": true,
+"t_start": 1797475065.5134878,
+"t_end": 1797475091.406572,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "web_page",
+"rep": 17,
+"seed": 17,
+"malicious": false,
+"t_start": 1797475065.5170267,
+"t_end": 1797475091.4066832,
+"out": "requests 60 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "api_poll",
+"rep": 17,
+"seed": 1017,
+"malicious": false,
+"t_start": 1797475092.4079049,
+"t_end": 1797475113.6600046,
+"out": "requests 12 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "download",
+"rep": 17,
+"seed": 2017,
+"malicious": false,
+"t_start": 1797475092.4088097,
+"t_end": 1797475113.6601405,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "upload",
+"rep": 17,
+"seed": 3017,
+"malicious": false,
+"t_start": 1797475092.409539,
+"t_end": 1797475113.6603403,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "video",
+"rep": 17,
+"seed": 4017,
+"malicious": false,
+"t_start": 1797475092.410547,
+"t_end": 1797475113.6605265,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "many_short",
+"rep": 17,
+"seed": 5017,
+"malicious": false,
+"t_start": 1797475092.4112666,
+"t_end": 1797475113.660629,
+"out": "requests 23 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "beacon",
+"rep": 17,
+"seed": 6017,
+"malicious": true,
+"t_start": 1797475092.4121456,
+"t_end": 1797475117.3911567,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "brute",
+"rep": 17,
+"seed": 7017,
+"malicious": true,
+"t_start": 1797475092.4133291,
+"t_end": 1797475117.3912995,
+"out": "requests 81 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "scan",
+"rep": 17,
+"seed": 8017,
+"malicious": true,
+"t_start": 1797475092.4147809,
+"t_end": 1797475117.3913994,
+"out": "requests 13 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "beacon_rand",
+"rep": 17,
+"seed": 9017,
+"malicious": true,
+"t_start": 1797475092.4159536,
+"t_end": 1797475117.3915355,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "brute_rand",
+"rep": 17,
+"seed": 10017,
+"malicious": true,
+"t_start": 1797475092.4183557,
+"t_end": 1797475117.39164,
+"out": "requests 84 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "beacon_mimic",
+"rep": 17,
+"seed": 11017,
+"malicious": true,
+"t_start": 1797475092.4194138,
+"t_end": 1797475117.3917348,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "telemetry",
+"rep": 17,
+"seed": 12017,
+"malicious": false,
+"t_start": 1797475092.4228055,
+"t_end": 1797475117.3918295,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "login",
+"rep": 17,
+"seed": 13017,
+"malicious": false,
+"t_start": 1797475092.4242733,
+"t_end": 1797475117.391924,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "beacon_coal",
+"rep": 17,
+"seed": 14017,
+"malicious": true,
+"t_start": 1797475092.4323437,
+"t_end": 1797475117.3920195,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "web_page",
+"rep": 18,
+"seed": 18,
+"malicious": false,
+"t_start": 1797475092.4352694,
+"t_end": 1797475117.3921132,
+"out": "requests 71 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "api_poll",
+"rep": 18,
+"seed": 1018,
+"malicious": false,
+"t_start": 1797475092.4382515,
+"t_end": 1797475117.392225,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "download",
+"rep": 18,
+"seed": 2018,
+"malicious": false,
+"t_start": 1797475118.393396,
+"t_end": 1797475119.3501463,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "upload",
+"rep": 18,
+"seed": 3018,
+"malicious": false,
+"t_start": 1797475118.3944046,
+"t_end": 1797475119.3505318,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "video",
+"rep": 18,
+"seed": 4018,
+"malicious": false,
+"t_start": 1797475118.3950682,
+"t_end": 1797475139.0823867,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "many_short",
+"rep": 18,
+"seed": 5018,
+"malicious": false,
+"t_start": 1797475118.395662,
+"t_end": 1797475139.226804,
+"out": "requests 26 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "beacon",
+"rep": 18,
+"seed": 6018,
+"malicious": true,
+"t_start": 1797475118.3963833,
+"t_end": 1797475139.2269638,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "brute",
+"rep": 18,
+"seed": 7018,
+"malicious": true,
+"t_start": 1797475118.397624,
+"t_end": 1797475139.2270918,
+"out": "requests 86 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "scan",
+"rep": 18,
+"seed": 8018,
+"malicious": true,
+"t_start": 1797475118.3985822,
+"t_end": 1797475139.2272274,
+"out": "requests 15 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "beacon_rand",
+"rep": 18,
+"seed": 9018,
+"malicious": true,
+"t_start": 1797475118.3995492,
+"t_end": 1797475142.2386947,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "brute_rand",
+"rep": 18,
+"seed": 10018,
+"malicious": true,
+"t_start": 1797475118.4009154,
+"t_end": 1797475142.2388325,
+"out": "requests 84 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "beacon_mimic",
+"rep": 18,
+"seed": 11018,
+"malicious": true,
+"t_start": 1797475118.4035835,
+"t_end": 1797475142.238954,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "telemetry",
+"rep": 18,
+"seed": 12018,
+"malicious": false,
+"t_start": 1797475118.405072,
+"t_end": 1797475142.2390666,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "login",
+"rep": 18,
+"seed": 13018,
+"malicious": false,
+"t_start": 1797475118.4065778,
+"t_end": 1797475142.2391777,
+"out": "requests 12 errors 0\n"
+},
+{
+"client": "10.0.0.23",
+"profile": "beacon_coal",
+"rep": 18,
+"seed": 14018,
+"malicious": true,
+"t_start": 1797475118.4100103,
+"t_end": 1797475142.2392888,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.24",
+"profile": "web_page",
+"rep": 19,
+"seed": 19,
+"malicious": false,
+"t_start": 1797475118.4118915,
+"t_end": 1797475142.2651448,
+"out": "requests 70 errors 0\n"
+},
+{
+"client": "10.0.0.25",
+"profile": "api_poll",
+"rep": 19,
+"seed": 1019,
+"malicious": false,
+"t_start": 1797475118.4164073,
+"t_end": 1797475142.2655756,
+"out": "requests 9 errors 0\n"
+},
+{
+"client": "10.0.0.26",
+"profile": "download",
+"rep": 19,
+"seed": 2019,
+"malicious": false,
+"t_start": 1797475118.4207218,
+"t_end": 1797475142.265911,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.11",
+"profile": "upload",
+"rep": 19,
+"seed": 3019,
+"malicious": false,
+"t_start": 1797475143.2671003,
+"t_end": 1797475143.9079144,
+"out": "requests 1 errors 0\n"
+},
+{
+"client": "10.0.0.12",
+"profile": "video",
+"rep": 19,
+"seed": 4019,
+"malicious": false,
+"t_start": 1797475143.2678416,
+"t_end": 1797475164.8351843,
+"out": "requests 10 errors 0\n"
+},
+{
+"client": "10.0.0.13",
+"profile": "many_short",
+"rep": 19,
+"seed": 5019,
+"malicious": false,
+"t_start": 1797475143.2686074,
+"t_end": 1797475164.8352973,
+"out": "requests 23 errors 0\n"
+},
+{
+"client": "10.0.0.14",
+"profile": "beacon",
+"rep": 19,
+"seed": 6019,
+"malicious": true,
+"t_start": 1797475143.2693129,
+"t_end": 1797475164.835385,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.15",
+"profile": "brute",
+"rep": 19,
+"seed": 7019,
+"malicious": true,
+"t_start": 1797475143.2699308,
+"t_end": 1797475164.835472,
+"out": "requests 85 errors 0\n"
+},
+{
+"client": "10.0.0.16",
+"profile": "scan",
+"rep": 19,
+"seed": 8019,
+"malicious": true,
+"t_start": 1797475143.2708647,
+"t_end": 1797475164.835558,
+"out": "requests 14 errors 0\n"
+},
+{
+"client": "10.0.0.17",
+"profile": "beacon_rand",
+"rep": 19,
+"seed": 9019,
+"malicious": true,
+"t_start": 1797475143.271701,
+"t_end": 1797475165.0357635,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.18",
+"profile": "brute_rand",
+"rep": 19,
+"seed": 10019,
+"malicious": true,
+"t_start": 1797475143.2726688,
+"t_end": 1797475165.0358684,
+"out": "requests 85 errors 0\n"
+},
+{
+"client": "10.0.0.19",
+"profile": "beacon_mimic",
+"rep": 19,
+"seed": 11019,
+"malicious": true,
+"t_start": 1797475143.2739313,
+"t_end": 1797475167.95994,
+"out": "requests 5 errors 0\n"
+},
+{
+"client": "10.0.0.20",
+"profile": "telemetry",
+"rep": 19,
+"seed": 12019,
+"malicious": false,
+"t_start": 1797475143.2748961,
+"t_end": 1797475169.1071076,
+"out": "requests 4 errors 0\n"
+},
+{
+"client": "10.0.0.21",
+"profile": "login",
+"rep": 19,
+"seed": 13019,
+"malicious": false,
+"t_start": 1797475143.275901,
+"t_end": 1797475169.107237,
+"out": "requests 9 errors 0\n"
+},
+{
+"client": "10.0.0.22",
+"profile": "beacon_coal",
+"rep": 19,
+"seed": 14019,
+"malicious": true,
+"t_start": 1797475143.277157,
+"t_end": 1797475169.1074104,
+"out": "requests 4 errors 0\n"
+}
+]
+}

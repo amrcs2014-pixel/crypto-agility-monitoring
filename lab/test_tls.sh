@@ -1,5 +1,5 @@
 #!/bin/bash
-B=${LAB:-/opt/p1920b}; export LD_LIBRARY_PATH=$B/ossl4/lib; O=$B/ossl4/bin/openssl
+B=/opt/p1920b; export LD_LIBRARY_PATH=$B/ossl4/lib; O=$B/ossl4/bin/openssl
 mkdir -p $B/pki && cd $B/pki
 # ECDSA P-256 and ML-DSA-65 server certificates (self-signed CA each)
 for alg in ecdsa mldsa; do

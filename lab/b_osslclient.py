@@ -164,6 +164,21 @@ def main():
     elif prof == 'beacon_mimic':  # reviewer M3a: beacon timing with the sizes of the benign many_short profile
         while time.time() < end:
             one('GET', f'/obj?n={size(3000)}'); sleep(4, 6)
+    elif prof == 'telemetry':  # review r3 M1a, benign: metrics push, fresh connection every 3-8 s
+        while time.time() < end:
+            pad = ''.join(rng.choice('abcdefghijklmnopqrstuvwxyz') for _ in range(200 + rng.randrange(1301)))
+            one('POST', '/upload', ('{"metrics":"%s"}' % pad).encode(), 'application/json'); sleep(3, 8)
+    elif prof == 'login':  # review r3 M1a, benign: successful sign-in, then 1-3 objects on the same connection
+        while time.time() < end:
+            body = urllib.parse.urlencode({'user': f'user{rng.randrange(1000)}',
+                                           'password': 'correct-horse-battery'}).encode()
+            objs = [size(9000) for _ in range(1 + rng.randrange(3))]
+
+            def f(c, body=body, objs=objs):
+                c.request('POST', '/login', body, 'application/x-www-form-urlencoded'); st['n'] += 1
+                for n in objs:
+                    c.request('GET', f'/obj?n={n}'); st['n'] += 1
+            persistent(f); sleep(4, 10)
     elif prof == 'scan':  # handshake sweep, close right after the handshake
         ports = [443, 8443, 9443, 10443, 4433, 443]
         while time.time() < end:

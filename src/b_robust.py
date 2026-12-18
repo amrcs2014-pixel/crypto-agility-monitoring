@@ -13,7 +13,7 @@
 4. Shift alarm (M7a). How many unlabelled flows after a migration a monitor needs before a two-sample test fires.
    Reference: all baseline flows of the training repetitions. A window is n flows drawn at random from the test
    repetitions of a cell (class mix as captured). Alarm: a two-sample Kolmogorov-Smirnov test on any of the 77 NFStream
-   features at Bonferroni-corrected alpha = 0.01 (critical value from the KS distribution at the effective sample size),
+   features at Bonferroni-corrected alpha = 0.01 (critical value from the exact two-sample KS distribution),
    the same test on the size and count features only (no durations or inter-arrival times), or PSI > 0.25 on any feature. Power = share of
    300 windows that alarm on a migrated cell; false-alarm rate = the same on windows of the baseline's own test flows.
 Output: results/b_robust.json
@@ -28,10 +28,10 @@ warnings.filterwarnings('ignore')
 sys.argv = [sys.argv[0], '0']
 import b_detect as bd  # noqa: E402
 
-R = Path(__file__).resolve().parents[1] / 'results'
+R = bd.R
 RNG = np.random.default_rng(19)
 MODELS = ('lgbm', 'rf', 'mlp')
-PIPES = {'none': ('nfs', 'sup_nfs'), 'R0': ('recal', 'recal_nfs'), 'R1': ('post', 'sup_post'),
+PIPES = {'none': ('nfs', 'sup_nfs'), 'R0': ('recal', 'recal_nfs'), 'R1': ('post', 'sup_post'), 'R1c': ('postc', 'sup_postc'),
          'R2r5': ('fewshotrecal5', 'fewshotrecal_5'), 'R3': ('retrain', 'retrain_all')}
 PIS = (0.01, 0.05)
 NBOOT = 2000
@@ -194,8 +194,73 @@ def psi_win(ref, win, bins=10):
     return ((pw - pr) * np.log(pw / pr)).sum(1)
 
 
+_CRIT = {}
+
+
+def ks_crit(m, n, alpha):
+    """Smallest two-sample KS statistic D with exact p-value <= alpha for sample sizes m, n (review r3, M5b: the
+    asymptotic or effective-n approximation is unreliable for windows of 5-20 flows)."""
+    key = (m, n, alpha)
+    if key not in _CRIT:
+        from math import gcd
+        from scipy.stats._stats_py import _attempt_exact_2kssamp
+        g = gcd(m, n)
+        lcm = m * n // g
+        lo, hi = 1, lcm                       # D = k / lcm; p(D) decreases in k
+        while lo < hi:
+            mid = (lo + hi) // 2
+            ok, _, p = _attempt_exact_2kssamp(m, n, g, mid / lcm, 'two-sided')
+            if not ok:
+                raise RuntimeError('exact KS failed')
+            if p <= alpha:
+                hi = mid
+            else:
+                lo = mid + 1
+        _CRIT[key] = lo / lcm - 1e-12
+    return _CRIT[key]
+
+
+def chrono_alarm():
+    """Review r3, M5b: contiguous windows in capture order. For each migrated cell, a stream of the baseline's test
+    flows (ordered by start time) is followed by the migrated cell's test flows; a monitor tests every consecutive,
+    non-overlapping window of n flows against the training reference (exact KS on any NFStream feature, Bonferroni
+    alpha = 0.01). Reported: false-alarm rate on the baseline windows, detection rate on the migrated windows, and
+    the detection delay = migrated flows seen until the first alarming window ends."""
+    df, _, _ = bd.load()
+    cols = bd.feature_sets(df)['nfs']
+    alpha = 0.01 / len(cols)
+    out = {}
+    for grp, gd in df.groupby('group'):
+        ref = gd[gd.baseline & gd.rep.isin(bd.TRAIN)][cols].fillna(0).values.astype(float)
+        refs = [np.sort(ref[:, j]) for j in range(len(cols))]
+        m = len(ref)
+        te = gd[gd.rep.isin(bd.TEST)].sort_values('t0')
+        base = te[te.baseline][cols].fillna(0).values.astype(float)
+        for n in (20, 50, 100, 200):
+            crit = ks_crit(m, n, alpha)
+
+            def alarms(X):
+                k = len(X) // n
+                if not k:
+                    return np.zeros(0, bool)
+                W = X[:k * n].reshape(k, n, -1)
+                a = np.zeros(k, bool)
+                for j in range(len(cols)):
+                    a |= ks_stat(refs[j], W[:, :, j]) > crit
+                return a
+            fa = alarms(base)
+            for cell, g in te[~te.baseline].groupby('cell'):
+                am = alarms(g[cols].fillna(0).values.astype(float))
+                first = int(np.argmax(am)) if am.any() else None
+                out[f'{grp}|{cell}|{n}'] = dict(false_alarm=float(fa.mean()) if len(fa) else None, n_base_windows=int(len(fa)),
+                                                 detect=float(am.mean()) if len(am) else None, n_windows=int(len(am)),
+                                                 delay_flows=(first + 1) * n if first is not None else None)
+        print('chrono alarm', grp, flush=True)
+    return out
+
+
 def shift_alarm():
-    df, _ = bd.load()
+    df, _, _ = bd.load()
     cols = bd.feature_sets(df)['nfs']
     alpha = 0.01 / len(cols)
     size_cols = [j for j, c in enumerate(cols) if not any(s in c for s in ('iat', 'duration', '_ms'))]
@@ -212,8 +277,7 @@ def shift_alarm():
                     continue
                 idx = np.stack([RNG.choice(len(X), n, replace=False) for _ in range(NWIN)])
                 ks_alarm = np.zeros(NWIN, bool); psi_alarm = np.zeros(NWIN, bool); kss_alarm = np.zeros(NWIN, bool)
-                crit = kstwo.isf(alpha, round(m * n / (m + n)))                    # KS critical D at the effective n
-                crit_s = kstwo.isf(alpha_s, round(m * n / (m + n)))
+                crit, crit_s = ks_crit(m, n, alpha), ks_crit(m, n, alpha_s)        # exact two-sample critical D
                 for j in range(len(cols)):
                     W = X[idx, j]
                     d = ks_stat(refs[j], W)
@@ -237,6 +301,7 @@ def main():
     res['per_cell_ci'] = per_cell_ci(units); print('per-cell CIs', flush=True)
     res['seeds'] = seeds()
     res['shift_alarm'] = shift_alarm()
+    res['chrono_alarm'] = chrono_alarm()
     json.dump(res, open(R / 'b_robust.json', 'w'), indent=1, default=float)
     print('saved b_robust.json')
 

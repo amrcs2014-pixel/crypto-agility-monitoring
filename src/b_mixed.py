@@ -65,9 +65,9 @@ def thr(s, ben):
     return bd.thr_at(v, 0.01), bd.thr_at(v, 0.05)
 
 
-def fit_score(tr, gd, cols, mk):
-    clf = mk().fit(tr[cols].fillna(0).values, tr.y.values)
-    return pd.Series(clf.predict_proba(gd[cols].fillna(0).values)[:, 1], index=gd.index)
+def fit_score(tr, gd, cols, mn):
+    clf, _ = bd.fit(mn, tr[cols].fillna(0).values, tr.y.values)
+    return pd.Series(bd.score(mn, clf, gd[cols].fillna(0).values), index=gd.index)
 
 
 def fingerprints(gd, base_cell, cell):
@@ -88,7 +88,7 @@ def fingerprints(gd, base_cell, cell):
 
 
 def main():
-    df, _ = bd.load()
+    df, _, _ = bd.load()
     fs = bd.feature_sets(df)
     TR, CAL, TE = bd.TRAIN, bd.CAL, bd.TEST
     res = dict(fold=FOLD, design='client-side factors only (ECDSA server)', cells={}, fingerprints={})
@@ -97,9 +97,9 @@ def main():
         base_tr = gd[(gd.cell == base_cell) & gd.rep.isin(TR)]
         base_cal_ben = gd[(gd.cell == base_cell) & gd.rep.isin(CAL) & (gd.y == 0)]
         cells = sorted(c for c in gd[(gd.cert == 'ecdsa')].cell.unique() if c != base_cell)   # KX, ECH, KX+ECH
-        for mn, mk in bd.models().items():
-            s_nfs = fit_score(base_tr, gd, fs['nfs'], mk)
-            s_post = fit_score(base_tr, gd, fs['post'], mk)
+        for mn in bd.models():
+            s_nfs = fit_score(base_tr, gd, fs['nfs'], mn)
+            s_post = fit_score(base_tr, gd, fs['post'], mn)
             t_nfs, t_post = thr(s_nfs, base_cal_ben), thr(s_post, base_cal_ben)
             for cell in cells:
                 r = {}
@@ -114,7 +114,7 @@ def main():
                 stag_tr = pd.concat([base_tr, compose(gd, base_cell, cell, 'benign_first', TR, 0)])
                 stag_cal = compose(gd, base_cell, cell, 'benign_first', CAL, 0)        # disjoint from training
                 for feat, cols in (('stag_nfs', fs['nfs']), ('stag_post', fs['post'])):
-                    s = fit_score(stag_tr, gd, cols, mk)
+                    s = fit_score(stag_tr, gd, cols, mn)
                     t = thr(s, stag_cal)
                     for world in ('benign_first', 'full'):
                         r[f'{feat}|{world}'] = metrics(compose(gd, base_cell, cell, world, TE), s, *t)
